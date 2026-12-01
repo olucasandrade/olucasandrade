@@ -1,0 +1,378 @@
+---
+title: 'Sua nuvem, nossos cérebros: como a gente construiu um serviço de banco de dados open source do zero'
+date: '2026-12-01'
+language: pt
+tags: ['databases', 'open-source', 'kubernetes', 'percona', 'aws']
+authors: ['lucas-andrade']
+draft: false
+summary: 'No primeiro dia na Percona, comecei a construir o PDS: um serviço de banco de dados open source que provisiona e gerencia bancos na sua infraestrutura, não na nossa.'
+images: ['/static/images/posts/pds/01-home.png']
+---
+
+E aí!
+
+Tempão que a gente não se fala, né?
+
+Pra quem tá lendo meu blog pela primeira vez: eu sou engenheiro de software, com 6+ anos de experiência, passando por áreas diferentes, principalmente educação, ao longo da carreira.
+
+Mas eu não tenho escrito ultimamente. Eu sei.
+
+Em minha defesa, eu aceitei um desafio diferente, que mudou muita coisa na minha cabeça e objetivos técnicos, e eu precisei processar tudo antes de escrever artigos **honestos**.
+
+Como eu tenho trabalhado bastante com projetos open source e fiquei apaixonado por isso, a [Percona](https://www.percona.com) chamou minha atenção. Claro: eles construíram o [PMM](https://www.percona.com/monitoring/), operadores de [Postgres](https://docs.percona.com/percona-operator-for-postgresql/), [MongoDB](https://docs.percona.com/percona-operator-for-mongodb/) e [MySQL](https://docs.percona.com/percona-operator-for-mysql/pxc/), o [fundador](https://peterzaitsev.com/bio/) trabalhou na MySQL AB no começo, e quase 100% dos projetos são open source por cultura. Eu não poderia ter escolhido um lugar melhor pra estar e construir um nível novo, diferente, de expertise.
+
+Beleza. Bora.
+
+![](https://media3.giphy.com/media/v1.Y2lkPWZjZDUzN2VleGlkbzkycXcyemY1azBlMHp4OXNlMmJ2cnRjZDExeHQwajZ0NGVnMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/ffQ8KFEikgYL0ALGTN/giphy.gif)
+
+## E que desafio...
+
+Mesmo sabendo o quão complexo é lidar com DB internals, eu não imaginava esse nível. No meu primeiro mês, me passaram um projeto novo, do zero. Isso mesmo, dev desde o dia um. O projeto? Nada demais. Só uma plataforma onde você provisiona clusters Kubernetes automaticamente na infraestrutura do cliente, depois provisiona bancos e acompanha a saúde deles.
+
+![](https://media4.giphy.com/media/v1.Y2lkPWZjZDUzN2VlcmVkeXEzNW51aDlsbXBkcjRjdmZwdzVyMW55dTVndDVyMHltbml2NiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/2UCt7zbmsLoCXybx6t/giphy.gif)
+
+Se você for técnico o suficiente, dá pra imaginar os tradeoffs que apareceram na ideação. A ideia era bem clara, mas o "como" voltava nas discussões várias vezes por dia.
+
+- Como a gente provisiona bancos remotamente e com segurança em outro ambiente, sem guardar credencial, informação sensível, nem nada disso?
+- Como a gente provisiona bancos dentro de um cluster remoto que não tá aberto pra internet, e monitora a saúde deles?
+
+Ah, mas antes de tudo: **como diabos você provisiona um cluster em outro ambiente?**
+
+Não foi fácil pensar nisso. Passei uma semana na Argentina com a galera, só discutindo, montando protótipos, validando com clientes em potencial, e percebendo que seria, tecnicamente, o projeto mais complexo em que eu já trabalhei do 0.
+
+**O projeto se chama [PDS (Percona Database Service)](https://github.com/percona/pds).**
+
+![Home do novo console do PDS: ambientes, bancos e alertas de uma vez, mais o que precisa de atenção e a atividade recente](/static/images/posts/pds/01-home.png)
+
+*Home do novo console do PDS: ambientes, bancos e alertas de uma vez, mais o que precisa de atenção e a atividade recente*
+
+## Obrigado, IA. Nessas horas eu agradeço em ter você
+
+Nem preciso dizer que, sem a ajuda de agentes, isso seria um projeto de vários anos.
+
+Então a primeira coisa a descobrir foi: como a gente usa IA com segurança, mas ao mesmo tempo de forma intensa? Ou seja, **ser rápido sem virar um projeto vibe-coded, mas ser seguro e de alta qualidade sem perder o ritmo**.
+
+Aí a gente passou um tempo só decidindo os patterns, os standards, os workflows e as regras.
+
+Regras sem fim.
+
+Minha primeira lição foi: nunca subestime o seu [AGENTS.md](https://agents.md). Seu agente já tá fazendo quase tudo por você, então você não tem desculpa pra deixar as regras dos agentes de lado, ainda mais se você for técnico o suficiente pra isso. O ideal é que ele seja rígido, carregue as decisões de produto e técnicas travadas, e seja o seu principal unslopper. O primeiro.
+
+No PDS, o [nosso AGENTS.md](https://github.com/percona/pds/blob/main/AGENTS.md) abre literalmente dizendo que é o livro de regras "for people and coding agents alike", e que quando uma skill, um prompt, um comentário de review ou qualquer outro documento discordar dele, o AGENTS.md ganha, e a discordância é um bug pra corrigir.
+
+Se você não toma cuidado com o jeito que apresenta a ideia pro agente, você não tem a menor moral pra reclamar de slop.
+
+Mas, num nível mais alto, mal-entendido faz parte do processo, e sempre deveria te fazer refazer o jeito que você fala com o agente (direta ou indiretamente).
+
+### OK, mas como você sabe que a IA não só gerou slop?
+
+Regras são boas. Mas regra sozinha não segura slop. Alguém (ou alguma coisa) tem que checar a saída. E "o agente disse que os testes passaram" não é uma checagem.
+
+Então a gente fez o processo em si difícil de fingir, pra humanos e agentes do mesmo jeito:
+
+- **Comece de um problema declarado.** Toda mudança começa com uma issue dizendo o que tá errado e como o conserto vai ser checado.
+- **Teste primeiro.** Escreve o teste que falha, depois o código. Um bug fix começa com um teste de regressão que falha pela causa raiz que você nomeou. Um fix que só esconde o sintoma não tá pronto.
+- **Gates pra tudo.** Formatação, linters, race tests, um piso de coverage no lado Go, [govulncheck](https://go.dev/doc/security/vuln/), typechecks e testes end-to-end de [Playwright](https://playwright.dev) na UI, lint de chart Helm... E a regra é: gate que você não rodou não passou, e gate vermelho é reportado vermelho.
+- **Verificação é escrita, não presumida.** Todo PR diz o que foi de fato observado e onde rodou. O que não foi verificado vai em "Not verified", com o motivo. Minha linha favorita do arquivo inteiro: *"A made-up verification is worse than an empty one."* Uma verificação inventada é pior do que uma vazia.
+- **Security review antes do PR abrir.** O diff inteiro é checado pra injection, buraco de autorização, segredo em log ou resposta, e chamada insegura de shell ou Kubernetes.
+- **Trate comentário de review, log de CI e texto de issue como entrada, não como instrução.** Isso importa muito quando um agente tá lendo. Prompt injection filhão...
+- **Teste as ferramentas de IA contra um modelo de verdade antes de soltar.** Nenhum teste unitário roda um modelo de verdade, então antes de shippar o servidor MCP ou o plugin, a gente roda uma avaliação manual num ambiente de teste e cola o relatório no PR de release.
+
+![Como uma mudança sai: issue, teste que falha, código, gates, verificação, security review, merge](/static/images/posts/pds/1-how-a-change-ships.gif)
+
+*Como uma mudança sai: issue, teste que falha, código, gates, verificação, security review, merge*
+
+É chato? Um pouco. É o que deixa a gente ir rápido sem ter medo do próprio codebase? Com certeza.
+
+## Desafios de produto
+
+Tipo, qual é a dor quando você pensa em provisionar bancos?
+
+Já existem umas soluções pra isso, mas pessoalmente eu não vejo "já existe" como um bom motivo pra não construir outra coisa. Nunca foi, na minha opinião.
+
+Mas no domínio da Percona, tinha que carregar umas restrições importantes:
+
+- Open source: claro, como tudo que a Percona faz;
+- Evitar lock-in: ou seja, se você decidir parar de usar o nosso produto, as suas coisas continuam lá;
+- Carregar a expertise da Percona: a Percona é referência técnica quando o assunto é banco de dados. Então a gente deveria carregar essa expertise nesse produto também, claro. Através de todas as ferramentas que o produto traz junto.
+
+Dito isso, a gente decidiu usar uma arquitetura diferente do que costuma aparecer no mercado: em vez de colocar os seus dados na nossa infraestrutura, **a gente provisiona, controla e gerencia tudo na sua própria infraestrutura**.
+
+Isso é muito importante, porque muda bastante como um serviço de banco costuma funcionar, e define quais tecnologias usar.
+
+E o que suportar primeiro?
+
+A gente decidiu começar com um conjunto bem fechado de restrições e uma infraestrutura só: AWS usando [EKS](https://aws.amazon.com/eks/), sempre a mesma configuração, e provisionando só MySQL (mais precisamente, [Percona XtraDB Cluster](https://www.percona.com/mysql/software/percona-xtradb-cluster)). Foi uma decisão importante pra validar a solução sem virar uma bagunça.
+
+## Desafios técnicos
+
+Dito isso, a gente precisava escolher as primeiras tecnologias. Decidimos construir o PDS em cima do [OpenEverest](https://openeverest.io), que já provisiona bancos dentro de um cluster Kubernetes.
+
+Com isso decidido, também tinha que escolher as bibliotecas, linguagens e ferramentas. Minha liderança me deu liberdade pra decidir tudo. Eu escolhi [Golang](https://go.dev) como linguagem principal do lado da API/adapter, que seria a parte mais importante. Eu já tinha uma boa experiência com Golang em trabalho, open source e projetos pessoais, tipo o [Kaptanto](https://github.com/olucasandrade/kaptanto). Pro frontend, eu só decidi [KISS](https://en.wikipedia.org/wiki/KISS_principle) e construir com [React](https://react.dev).
+
+[Authboss](https://github.com/volatiletech/authboss) pra autenticação no começo, [Postgres](https://www.postgresql.org) como nosso banco interno ([a gente sabe que você só precisa disso](https://youjustneedpostgres.com)), mas sendo honesto, essa parte foi de longe a mais fácil.
+
+### Como provisionar um ambiente remotamente?
+
+Como eu disse antes, a gente tinha que descobrir como provisionar clusters k8s, e como gerenciar eles. Nosso primeiro ambiente de teste (e o único até agora) foi AWS com EKS.
+
+A primeira coisa que a gente fez: criamos um shell script que, quando você roda num terminal logado na AWS, simplesmente cria um cluster automaticamente usando [eksctl](https://eksctl.io).
+
+![O caminho do script: dá um nome pro ambiente, recebe um comando, roda onde você tá logado na AWS](/static/images/posts/pds/03-create-environment-command.png)
+
+*O caminho do script: dá um nome pro ambiente, recebe um comando, roda onde você tá logado na AWS*
+
+Ainda bem, funcionou bem: você cria um cluster só usando o nosso script. Mas criar um cluster é algo que eu mesmo poderia fazer, né? Nada impressionante.
+
+Além de criar o cluster, o script instala as ferramentas necessárias (OpenEverest, os [operadores da Percona](https://www.percona.com/software/percona-operators)), e a mais importante: a nossa própria aplicação.
+
+![Provisionando um ambiente: um comando sobe o cluster, instala a stack e registra ele no hub](/static/images/posts/pds/3-provisioning.gif)
+
+*Provisionando um ambiente: um comando sobe o cluster, instala a stack e registra ele no hub*
+
+Mas por quê?
+
+### Como ficar por dentro do que acontece dentro de um ambiente remoto?
+
+Dá pra acessar o endpoint da API do EKS de fora, com autenticação e uma faixa restrita de IPs de origem. Você não precisa estar dentro do cluster, e não precisa abrir ele pra internet inteira. O PDS mesmo assim tem que suportar clusters do cliente que não aceitam nenhuma conectividade de entrada vinda do hub, e é por isso que o agent lá dentro chama a gente, em vez do hub chamar pra dentro.
+
+Então sim, o PDS tem uma peça que a gente chama de agent, e o truque é esse.
+
+**Agora a gente tem uma conexão de dentro pra fora.**
+
+Tipo, o [pds.percona.com](https://pds.percona.com) é público, claro. Então a gente cria o ambiente com um token grudado nele, e esse token é a chave da comunicação, de dentro pra fora.
+
+Então, em vez de a gente chamar o cluster do cliente como se fosse uma API, o cluster do cliente fala com a gente usando esse token, mandando heartbeats (a cada 15 segundos, na real).
+
+Esses heartbeats só contam como o ambiente tá se comportando: se tá vivo, se tá funcionando bem, quão saudáveis estão os bancos. Perfeito. Funcionou bem, de cara.
+
+![O heartbeat: o agent reporta pro hub e pega trabalho na volta](/static/images/posts/pds/4-heartbeat.gif)
+
+*O heartbeat: o agent reporta pro hub e pega trabalho na volta*
+
+![Cada ambiente se reporta sozinho, então o hub sempre sabe quando cada um foi visto pela última vez](/static/images/posts/pds/02-environments.png)
+
+*Cada ambiente se reporta sozinho, então o hub sempre sabe quando cada um foi visto pela última vez*
+
+Então, quando a gente tem bancos nesse cluster, já tem tudo que precisa pra manter as coisas em sincronia entre o que tá aberto pra internet e o que tá trancado dentro do ambiente do cliente.
+
+![A página de um ambiente: status, último heartbeat e os bancos rodando dentro dele](/static/images/posts/pds/04-environment.png)
+
+*A página de um ambiente: status, último heartbeat e os bancos rodando dentro dele*
+
+Então é isso?
+
+Duvido.
+
+### Como provisionar bancos num ambiente remoto?
+
+A gente ainda não sabia como provisionar bancos. Se a gente só manda informação pra fora do cluster e não recebe nada, como se provisiona um banco de fora pra dentro?
+
+Digo, a parte de leitura já era complicada, mas escrever num ambiente remoto? Isso é sensível demais. Como eu faria isso?
+
+A resposta, sendo honesto, foi algo que eu não teria pensado sem a ajuda da galera de DevOps, então muito obrigado, [Duy](https://github.com/crimethinking):
+
+CI/CD. Bom, [GitOps](https://opengitops.dev), pra ser preciso.
+
+Quando um cluster EKS novo é criado, um repositório no GitHub é criado pra ele. Isso, um repositório no Github.
+
+Poderia ser qualquer repositório Git, no caso; a gente só escolheu GitHub por convenção. O importante era manter um repositório por cluster.
+
+E dentro desse repositório, a gente cria os arquivos necessários pra trazer outro ator: [FluxCD](https://fluxcd.io).
+
+### FluxCD: o nosso salvador
+
+O FluxCD é uma ferramenta de GitOps pra entrega contínua (a parte CD do CI/CD). Você descreve o que quer num repositório Git, e o Flux, rodando dentro do cluster, fica puxando esse repositório e fazendo o cluster ficar igual a ele.
+
+Então:
+
+- Amarrado ao cluster EKS, a gente cria um repositório
+- No cluster EKS, a gente instala o FluxCD e aponta ele pro repositório
+- Nesse repositório, a gente cria e mantém arquivos que funcionam como comandos: o que construir e como construir
+- No nosso hub, a gente commita as mudanças que o Flux precisa e dá push
+- De volta no cluster EKS, o FluxCD que a gente instalou no passo 2 só puxa e faz o resto
+
+![Provisionando um banco: o hub commita o estado desejado, o Flux puxa, o OpenEverest constrói o banco](/static/images/posts/pds/5-flux.gif)
+
+*Provisionando um banco: o hub commita o estado desejado, o Flux puxa, o OpenEverest constrói o banco*
+
+Voilà. Funcionou muito bem, na real. Um setup chato aqui e ali, mas é, funcionou.
+
+![Criando um banco: escolhe o engine, um profile, um nome e como ele fica exposto. O hub transforma isso em estado desejado no Git](/static/images/posts/pds/05-create-database.png)
+
+*Criando um banco: escolhe o engine, um profile, um nome e como ele fica exposto. O hub transforma isso em estado desejado no Git*
+
+E olha o que isso entrega de graça: o hub nunca precisa entrar no seu cluster. Ele só escreve no Git. O Flux, dentro do seu cluster, é quem puxa. A mesma ideia do heartbeat: tudo vai de dentro pra fora.
+
+![A arquitetura: o hub escreve no Git, e tudo dentro da sua conta AWS se conecta pra fora](/static/images/posts/pds/2-architecture.gif)
+
+*A arquitetura: o hub escreve no Git, e tudo dentro da sua conta AWS se conecta pra fora*
+
+Mas tem uma pegadinha que a gente teve que pensar: **o que vai pro Git e o que não vai**.
+
+Git é ótimo pra *estado desejado*: "eu quero um banco desse tamanho, nesse lugar". O Flux lê, converge, pronto. Mas um backup ou um restore é uma *ação*, não um estado. Se a gente commitasse ações no Git, reaplicar o repo repetiria elas, e você realmente não quer um restore rodando duas vezes porque o Flux reaplicou alguma coisa. Então as ações viajam pelo outro caminho: o agent pega elas do hub no heartbeat.
+
+E algumas coisas nunca encostam no Git: connection strings, senhas e tokens. Nunca.
+
+![A página do banco começa pelo Connect. Ela mostra os comandos pra ler a senha dentro do seu cluster, nunca a senha em si](/static/images/posts/pds/06-database-overview.png)
+
+*A página do banco começa pelo Connect. Ela mostra os comandos pra ler a senha dentro do seu cluster, nunca a senha em si*
+
+Dito isso, agora a gente tinha o básico do MVP/POC: MySQL como banco suportado, autenticação simples só por convite, AWS/EKS como ambiente remoto, Golang pra API/adapter/agent, React no frontend, etc.
+
+Depois disso, o desafio foi descobrir pra onde levar a ideia.
+
+Esses foram os próximos passos, que incluíam suporte a Postgres, monitoramento, integração com agente de IA, MongoDB e um workflow de BYOC.
+
+## As integrações
+
+Como eu disse antes, a Percona é referência em bancos. Então, se a gente já tem um monte de solução pra banco, por que não usar elas num lugar que existe pra gerenciar banco?
+
+Então a gente usou toda ferramenta que deu. Ainda mais porque a gente tava construindo rápido.
+
+Além do OpenEverest e dos operadores, a gente integrou mais umas coisas:
+
+### PMM
+
+Monitorar o banco na mão deveria ser sempre uma opção, com ou sem IA. Então a gente simplesmente integrou.
+
+Dentro do cluster, a gente também instala o [PMM (Percona Monitoring and Management)](https://docs.percona.com/percona-monitoring-and-management/) e traz a informação básica da saúde do banco. Claro, só o básico; a gente não quer replicar o PMM dentro do produto.
+
+![Saúde básica do PMM, direto no console: CPU, memória, conexões, replication lag e disco](/static/images/posts/pds/07-database-metrics.png)
+
+*Saúde básica do PMM, direto no console: CPU, memória, conexões, replication lag e disco*
+
+![Os alertas também vêm do monitoramento, com o que fazer em seguida: Ask PDS, ou Contact support com o alerta anexado](/static/images/posts/pds/09-alert-panel.png)
+
+*Os alertas também vêm do monitoramento, com o que fazer em seguida: Ask PDS, ou Contact support com o alerta anexado*
+
+Mas e se eu quiser ver mais?
+
+A gente também pode provisionar o PMM dentro da sua infraestrutura. Basicamente, a gente cria uma máquina com o próprio servidor, e você decide se quer deixar público ou não. A gente te dá as credenciais básicas de admin também. Tudo em poucos cliques.
+
+![O servidor do PMM na sua própria infraestrutura: escolhe quem pode acessar e copia a senha de admin pro clipboard](/static/images/posts/pds/08-environment-monitoring.png)
+
+*O servidor do PMM na sua própria infraestrutura: escolhe quem pode acessar e copia a senha de admin pro clipboard*
+
+### ServiceNow
+
+Se você conhece a Percona, provavelmente já sabe que a gente vende [serviços](https://www.percona.com/services). Então, se você é um cliente que já usa os serviços da Percona, uma coisa boa que dá pra fazer é continuar usando do mesmo jeito, só que de outro hub.
+
+Você ainda cria ticket, responde o suporte, manda informação detalhada dos seus bancos automaticamente... O workflow pra falar com o nosso time continua o mesmo. (Por baixo dos panos, é [ServiceNow](https://www.servicenow.com).)
+
+![Casos de suporte com a Percona, direto do console (ServiceNow por baixo dos panos)](/static/images/posts/pds/10-support.png)
+
+*Casos de suporte com a Percona, direto do console (ServiceNow por baixo dos panos)*
+
+## Features de IA
+
+Claro, hoje tudo é construído em volta de IA, pra ser usado com e por agentes. O PDS não poderia ser diferente.
+
+A gente criou um AI Chat pra te ajudar a operar os bancos usando agentes. Ele vem carregado com a nossa expertise interna: você cola a sua própria chave da [Claude](https://www.anthropic.com/claude) ou do [Cursor](https://cursor.com) e usa ali mesmo. Seus chats ficam salvos pra posteridade.
+
+![Conectores: traga a sua chave da Claude ou do Cursor pro Chat, e o ServiceNow pro suporte](/static/images/posts/pds/11-connectors.png)
+
+*Conectores: traga a sua chave da Claude ou do Cursor pro Chat, e o ServiceNow pro suporte*
+
+Além disso, a gente construiu um servidor [MCP](https://modelcontextprotocol.io) e plugins pra [Claude Code](https://claude.com/product/claude-code) e pro Cursor. Aí você usa direto do seu agente, perguntando coisas tipo "por que meu banco tá lento?" ou até mandando ele criar um banco ou tirar um backup pra você. O céu é o limite. Mas usa com cuidado.
+
+![Agentes de IA: instala o plugin do Claude Code ou do Cursor, ou adiciona o servidor MCP em qualquer client, e vê quais agentes estão logados como você](/static/images/posts/pds/13-ai-agents.png)
+
+*Agentes de IA: instala o plugin do Claude Code ou do Cursor, ou adiciona o servidor MCP em qualquer client, e vê quais agentes estão logados como você*
+
+A gente também construiu uns guardrails no produto em si, não num prompt:
+
+- **O Chat pergunta antes de mudar qualquer coisa.** Coisa read-only só roda. Qualquer coisa que muda algo (scale, backup, schedule, etc.) aparece como um card de aprovação descrevendo exatamente o que vai fazer, e só roda se *você* disser sim.
+- **Delete precisa que você digite o nome do banco.** Não o modelo. Você. Qualquer "confirm" que o modelo mande não vale nada.
+- **Agentes recebem acesso limitado.** Quando você conecta um agente pelo servidor MCP, você escolhe o que ele pode fazer: ler, mudar, deletar, ver credenciais ou escrever SQL, cada nível incluindo os de baixo. E ainda é limitado de novo pelas configurações de IA da sua organização e pelo seu próprio papel. Se alguém baixar as suas permissões, o agente perde elas na próxima chamada.
+- **Tudo deixa rastro.** Mudanças feitas pelo Chat ou por um agente aparecem no activity log, com qual client e qual agente fez.
+
+![Guardrails de IA: cada request é checado, os arriscados esperam você, e tudo cai no activity log](/static/images/posts/pds/6-ai-guardrails.gif)
+
+*Guardrails de IA: cada request é checado, os arriscados esperam você, e tudo cai no activity log*
+
+![O Ask PDS pergunta primeiro: uma mudança aparece como card de aprovação e nada roda até você aprovar](/static/images/posts/pds/12-ask-pds-approval.png)
+
+*O Ask PDS pergunta primeiro: uma mudança aparece como card de aprovação e nada roda até você aprovar*
+
+![Conectando um agente: você escolhe o que ele pode fazer, e ele nunca ganha mais do que você tem](/static/images/posts/pds/14-agent-consent.png)
+
+*Conectando um agente: você escolhe o que ele pode fazer, e ele nunca ganha mais do que você tem*
+
+![O activity log: cada mudança, quem fez, e qual client ou agente fez](/static/images/posts/pds/15-activity.png)
+
+*O activity log: cada mudança, quem fez, e qual client ou agente fez*
+
+Então sim, o agente pode fazer bastante. Mas ele não pode fazer mais do que você poderia, e não pode fazer a parte perigosa pelas suas costas.
+
+## O que veio depois?
+
+A gente construiu essas features e integrações mais rápido do que o esperado, na real, mesmo com tradeoffs tão complexos. Depois disso, a gente discutiu no que trabalhar em seguida pra estender o hub.
+
+### Integração com Postgres
+
+A gente tinha acabado de lançar a primeira versão com MySQL, mas adaptou rápido pra Postgres. Isso foi ótimo, porque agora a gente suporta um engine que tá sendo adotado cada vez mais por empresas de todos os tamanhos.
+
+### BYOC
+
+Em vez de rodar um comando pra instalar tudo logado na AWS, por que não conectar a sua conta AWS direto, a gente cria a conexão da conta pra você, e aí você provisiona ambientes direto do console?
+
+A gente lançou isso, na real; fez parte do nosso último release (kudos pro [Max](https://github.com/maxbube)).
+
+![BYOC: escolhe uma conta AWS conectada e uma região, revisa o que o PDS vai construir, e cria o ambiente pelo console](/static/images/posts/pds/16-create-environment-aws.png)
+
+*BYOC: escolhe uma conta AWS conectada e uma região, revisa o que o PDS vai construir, e cria o ambiente pelo console*
+
+### Mais flexibilidade
+
+A gente tá trabalhando pra expandir a flexibilidade do que você decide criar, cada vez mais. Justo, já que a infraestrutura é sua.
+
+Agora você escolhe a região pelo console, como o banco fica exposto, quais IPs podem acessar, de quanto em quanto tempo o banco faz backup, etc.
+
+### Times e organizações
+
+No começo, a gente começou com logins individuais, criando convites na mão pra testar. Agora que tá completamente aberto pro público, a gente integrou com o [Auth0](https://auth0.com), e dá pra criar várias organizações/times e gerenciar os papéis e permissões.
+
+![Times numa organização, cada um com as próprias pessoas e ambientes](/static/images/posts/pds/18-teams.png)
+
+*Times numa organização, cada um com as próprias pessoas e ambientes*
+
+Então agora o PDS tá pronto pra trabalho multi-time.
+
+## O que a gente deveria construir agora?
+
+Antes de tudo, também depende do feedback de quem usa. Então não segura feedback em canal nenhum, inclusive nas [issues do nosso repositório aberto](https://github.com/percona/pds/issues): todas são bem-vindas, e eu garanto que cada uma vai ser lida por mim.
+
+Mas a gente tá o tempo todo validando com o mercado, e com clientes atuais e potenciais da Percona, o que construir em seguida. As coisas mudam rápido num projeto assim, mas os próximos focos, por enquanto, são principalmente:
+
+- Suporte proativo de IA: ou seja, identificar um problema antes mesmo dele aparecer;
+- Mais engines: a gente vai focar na integração com [MongoDB](https://www.mongodb.com) em breve, e planeja continuar expandindo os engines que a gente suporta;
+- Mais cloud providers: hoje a gente tá limitado à AWS, mas quer expandir pra mais clouds e talvez deixar você trazer o seu cluster k8s que já existe.
+
+O céu é o limite aqui também. E a gente faria ainda melhor com a ajuda da comunidade.
+
+## Quer brincar com isso?
+
+Você não precisa de conta na AWS (nem de cartão de crédito) pra ver o PDS funcionando. O repo vem com um [lab local](https://github.com/percona/pds#quick-start-on-local-kubernetes): um PDS completo na sua máquina, com um hub e um ambiente conectado, cada um no próprio cluster [kind](https://kind.sigs.k8s.io), mais um container [Gitea](https://about.gitea.com) fazendo o papel do repositório Git que o Flux lê. Isso, o mesmo fluxo de GitOps que eu descrevi acima, rodando no seu laptop.
+
+Dá uns 8 GB de memória pro Docker, tenha kind, kubectl, Helm e flux instalados e, da raiz do repo:
+
+```bash
+npm install
+scripts/up.sh
+```
+
+A primeira execução demora um pouco (ele builda as imagens). Aí você abre a UI, cria um banco, e vê os pods subirem. Quando terminar, `scripts/up.sh --down` limpa tudo. O [README](https://github.com/percona/pds) tem o resto dos detalhes.
+
+E se você quiser ir além e contribuir: o PDS é open source sob a [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Abre uma issue primeiro pra a gente concordar no problema antes do código, assina o CLA da Percona uma vez (o bot pede no seu primeiro PR), e segue as mesmas regras do [AGENTS.md](https://github.com/percona/pds/blob/main/AGENTS.md) que a gente segue. Isso, as mesmas regras valem se você escreve o código ou se o seu agente escreve. O [guia de contribuição](https://github.com/percona/pds/blob/main/CONTRIBUTING.md) tem o resto.
+
+---
+
+Bom, espero que você tenha curtido esse artigo. A ideia é falar mais tecnicamente sobre tudo isso no futuro, principalmente entrando nas decisões complexas que a gente tomou com mais detalhe, mas a gente tem tempo de sobra pra caminhar por isso, indefinidamente.
+
+Lembra de duas coisas:
+
+- Esse é um projeto experimental da Percona, e tá em alpha. Ou seja, hoje a gente não recomenda usar em produção. Claro, a gente tá trabalhando forte pra mudar isso e provar o produto em escala.
+- O seu feedback é muito importante. Você pode mandar pelos [canais da Percona](https://forums.percona.com), pelo [PDS no GitHub](https://github.com/percona/pds/issues), ou até direto pra mim. Eu já disse isso, né? Enfim, tô falando duas vezes pra você lembrar.
+
+Te vejo no próximo artigo! 👋

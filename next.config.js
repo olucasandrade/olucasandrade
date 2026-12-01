@@ -9,7 +9,7 @@ const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' blob: data: https://i.ytimg.com https://avatars.githubusercontent.com;
+  img-src 'self' blob: data: https://i.ytimg.com https://avatars.githubusercontent.com https://*.giphy.com;
   media-src 'self' *.s3.amazonaws.com;
   connect-src 'self' https://formspree.io https://api.buttondown.email;
   font-src 'self';
