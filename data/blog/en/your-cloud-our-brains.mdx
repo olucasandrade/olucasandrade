@@ -134,7 +134,7 @@ But why?
 
 ### How to stay updated on what's happening inside a remote environment?
 
-Kubernetes clusters are not accessible from the outside. You need to be inside the cluster to talk to the cluster. Unless I open it to the whole internet, which is, of course, risky.
+An EKS API endpoint can be reached from the outside, with authentication and a restricted source-IP range. You don't have to sit inside the cluster, and you don't have to open it to the whole internet. PDS still has to support customer clusters that accept no inbound connectivity from the hub, which is why the agent inside the cluster calls out, and the hub never calls in.
 
 So yes, PDS has a piece we call an agent, and here's the trick.
 

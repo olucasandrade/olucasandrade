@@ -134,7 +134,7 @@ Mas por quê?
 
 ### Como ficar por dentro do que acontece dentro de um ambiente remoto?
 
-Clusters Kubernetes não são acessíveis de fora. Você precisa estar dentro do cluster pra falar com o cluster. A menos que eu abra ele pra internet inteira, o que, claro, é arriscado.
+Dá pra acessar o endpoint da API do EKS de fora, com autenticação e uma faixa restrita de IPs de origem. Você não precisa estar dentro do cluster, e não precisa abrir ele pra internet inteira. O PDS mesmo assim tem que suportar clusters do cliente que não aceitam nenhuma conectividade de entrada vinda do hub, e é por isso que o agent lá dentro chama a gente, em vez do hub chamar pra dentro.
 
 Então sim, o PDS tem uma peça que a gente chama de agent, e o truque é esse.
 
