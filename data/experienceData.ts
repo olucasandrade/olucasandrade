@@ -18,8 +18,8 @@ const experienceData: ExperienceData = {
       role: 'Fullstack Engineer - Global Services',
       period: 'Jul 2026 - Present',
       description:
-        'Building global, impactful products that support our mission of creating a great open-source observability environment',
-      technologies: ['Python', 'React', 'Golang', 'PostgreSQL', 'TypeScript', 'MongoDB'],
+        'Building Percona Database Service (PDS), an open source database service that provisions and manages databases in the customer\'s own infrastructure.',
+      technologies: ['Golang', 'Kubernetes', 'AWS', 'Flux', 'React', 'PostgreSQL'],
     },
     {
       company: 'SCALIS',
@@ -76,8 +76,8 @@ const experienceData: ExperienceData = {
       role: 'Engenheiro Fullstack - Global Services',
       period: 'Jul 2026 - Presente',
       description:
-        'Construindo produtos globais, impactantes que ajudam nossa missão de construir um ambiente de observabilidade incrível (e open source)!',
-      technologies: ['Python', 'React', 'Golang', 'PostgreSQL', 'TypeScript', 'MongoDB'],
+        'Construindo o Percona Database Service (PDS), um serviço de banco de dados open source que provisiona e gerencia bancos na própria infraestrutura do cliente.',
+      technologies: ['Golang', 'Kubernetes', 'AWS', 'Flux', 'React', 'PostgreSQL'],
     },
     {
       company: 'SCALIS',

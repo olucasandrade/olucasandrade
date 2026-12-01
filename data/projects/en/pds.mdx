@@ -1,0 +1,28 @@
+---
+title: Percona Database Service (PDS)
+language: en
+order: 0
+imgSrc: /static/images/posts/pds/01-home.png
+href: https://github.com/percona/pds
+goal: Provision and manage databases in the customer's own infrastructure.
+stack:
+  - Go
+  - Kubernetes
+  - AWS
+  - Flux
+  - PostgreSQL
+love: Building an open source database service from scratch, in the customer's cloud.
+draft: false
+---
+
+## What it does
+
+[PDS](https://github.com/percona/pds) is an open source database service I help build at Percona. It provisions Kubernetes environments in the customer's own infrastructure, then provisions and manages databases there with Percona operators, Flux, and AWS/EKS. The hub never needs inbound access to the customer cluster.
+
+## How to use
+
+The project is open source under the Apache License. You can follow the repository and try PDS from there:
+
+[github.com/percona/pds](https://github.com/percona/pds)
+
+I wrote about how we built it in [Your cloud, our brains](/blog/your-cloud-our-brains).
