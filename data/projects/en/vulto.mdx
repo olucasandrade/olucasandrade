@@ -1,0 +1,34 @@
+---
+title: Vulto
+language: en
+order: 1
+imgSrc: /static/images/vulto_logo.png
+href: https://vulto.sh
+goal: Give your terminal AI chat, autocomplete, and project search without getting in your way.
+stack:
+  - Swift
+  - SwiftUI
+  - Ghostty
+  - ACP
+love: It brings my shell, agents, and projects together in one fast, native workspace.
+draft: false
+---
+
+## What it does
+
+Vulto is a native macOS terminal built on Ghostty. It adds AI chat beside your shell, command autocomplete, and a Quick Open palette for project files, folders, shell history, package scripts, and local server links.
+
+It reads your existing Ghostty configuration for fonts, colors, cursor, and keybindings. You can use the terminal without an account and connect AI Chat to an installed agent or a model provider of your choice. API keys stay in the macOS Keychain.
+
+Vulto also supports a drop-down Quick Terminal, a session sidebar, Git worktrees, split panes, and saved workspace layouts for working on parallel tasks.
+
+## How to use
+
+Vulto requires macOS 14 or later and supports both Apple silicon and Intel Macs. Install it with Homebrew:
+
+```bash
+brew tap olucasandrade/vulto https://github.com/olucasandrade/vulto.git
+brew install --cask olucasandrade/vulto/vulto
+```
+
+You can also download the latest release from [vulto.sh](https://vulto.sh). Press `⌘A` to open AI Chat, `⌘P` for Quick Open, and Control + backtick to toggle the Quick Terminal.
