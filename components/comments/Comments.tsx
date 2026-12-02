@@ -16,7 +16,8 @@ export default function Comments({ post, locale }: CommentsProps) {
         id="comments"
         repo="olucasandrade/olucasandrade"
         repoId="1048676460"
-        category="Posts"
+        category="General"
+        categoryId="DIC_kwDOPoGIbM4CwkPD"
         mapping="specific"
         term={post.title}
         reactionsEnabled="1"
