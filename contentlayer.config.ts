@@ -146,26 +146,31 @@ export const Blog = defineDocumentType(() => ({
 
     structuredData: {
       type: 'json',
-      resolve: (doc) => ({
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: doc.title,
-        datePublished: doc.date,
-        dateModified: doc.lastmod || doc.date,
-        description: doc.summary,
-        image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
-        url: `${siteMetadata.siteUrl}/${doc.language}/blog/${doc.slug}`,
-        author: {
-          '@type': 'Person',
-          name: siteMetadata.author,
-          url: siteMetadata.siteUrl,
-        },
-        publisher: {
-          '@type': 'Person',
-          name: siteMetadata.author,
-          url: siteMetadata.siteUrl,
-        },
-      }),
+      resolve: (doc) => {
+        // `slug` is a sibling computed field, so it is not on `doc` here.
+        const slug = doc._raw.flattenedPath.split('/').slice(2).join('/')
+        const prefix = doc.language === fallbackLng ? '' : `/${doc.language}`
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: doc.title,
+          datePublished: doc.date,
+          dateModified: doc.lastmod || doc.date,
+          description: doc.summary,
+          image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
+          url: `${siteMetadata.siteUrl}${prefix}/blog/${slug}`,
+          author: {
+            '@type': 'Person',
+            name: siteMetadata.author,
+            url: siteMetadata.siteUrl,
+          },
+          publisher: {
+            '@type': 'Person',
+            name: siteMetadata.author,
+            url: siteMetadata.siteUrl,
+          },
+        }
+      },
     },
   },
 }))
@@ -201,6 +206,7 @@ export const Project = defineDocumentType(() => ({
     imgSrc: { type: 'string' },
     href: { type: 'string', required: true },
     goal: { type: 'string', required: true },
+    description: { type: 'string' },
     stack: { type: 'list', of: { type: 'string' }, default: [] },
     love: { type: 'string', required: true },
     draft: { type: 'boolean' },

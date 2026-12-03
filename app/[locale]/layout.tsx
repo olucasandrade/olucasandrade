@@ -54,6 +54,7 @@ export async function generateMetadata({
     openGraph: {
       title: maintitle[locale],
       description: maindescription[locale],
+      // Same as canonical: "./" tracks /en/..., so indexed pages set an absolute url.
       url: './',
       siteName: maintitle[locale],
       images: [siteMetadata.socialBanner],
@@ -61,6 +62,8 @@ export async function generateMetadata({
       type: 'website',
     },
     alternates: {
+      // Relative "./" follows the internal /[locale] route (/en/...), which redirects.
+      // Indexed pages replace this with an absolute public URL.
       canonical: './',
       languages: {
         en: `${siteMetadata.siteUrl}/`,

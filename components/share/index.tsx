@@ -3,9 +3,8 @@
 import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
 import { useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { useLocaleTranslation, useLocale } from '@/components/locale/LocaleProvider'
-import { fallbackLng, secondLng } from 'app/[locale]/i18n/locales'
+import { publicUrl } from '@/lib/public-url'
 
 type ShareProps = { title: string; description?: string; slug: string; className?: string }
 
@@ -21,19 +20,7 @@ const Share = ({ title, description, slug, className }: ShareProps) => {
 
   const { locale } = useLocale()
   const { t } = useLocaleTranslation('common')
-  const pathname = usePathname()
-  const pathSegments = pathname!.split('/')
-
-  // Choose the appropriate segment based on the locale
-  let targetSegment = pathSegments.length >= 2 ? pathSegments[1] : ''
-
-  if (locale === fallbackLng) {
-    // If locale is fallbackLng, use the second segment
-    targetSegment = pathSegments.length >= 2 ? pathSegments[1] : ''
-  } else if (locale === secondLng) {
-    // If locale is secondLng, use the third segment
-    targetSegment = pathSegments.length >= 3 ? pathSegments[2] : ''
-  }
+  const shareUrl = publicUrl(locale, `/blog/${slug}`)
 
   return (
     <div className="m-4 mt-8 flex flex-col items-center justify-center pt-4 sm:flex-row">
@@ -49,7 +36,7 @@ const Share = ({ title, description, slug, className }: ShareProps) => {
               kind="twitter"
               size={5}
               aria-label={t('twittershare')}
-              href={`https://twitter.com/intent/tweet/?url=${siteMetadata.siteUrl}/${locale}/${targetSegment}/${slug}&text=${title}`}
+              href={`https://twitter.com/intent/tweet/?url=${shareUrl}&text=${title}`}
             />
           </li>
           <li className="ml-4 inline-block">
@@ -57,7 +44,7 @@ const Share = ({ title, description, slug, className }: ShareProps) => {
               kind="linkedin"
               size={5}
               aria-label={t('linkedinshare')}
-              href={`https://www.linkedin.com/shareArticle?mini=true&url=${siteMetadata.siteUrl}/${locale}/${targetSegment}/${slug}&title=${title}&summary=${description}&source=${siteMetadata.siteUrl}`}
+              href={`https://www.linkedin.com/shareArticle?mini=true&url=${shareUrl}&title=${title}&summary=${description}&source=${siteMetadata.siteUrl}`}
             />
           </li>
           <li className="ml-4 inline-block">
@@ -65,7 +52,7 @@ const Share = ({ title, description, slug, className }: ShareProps) => {
               kind="whatsapp"
               size={5}
               aria-label={t('whatsappshare')}
-              href={`https://wa.me/?text=${siteMetadata.siteUrl}/${locale}/${targetSegment}/${slug}&text=${title}`}
+              href={`https://wa.me/?text=${shareUrl}&text=${title}`}
             />
           </li>
           <li className="relative ml-4 inline-block">

@@ -4,7 +4,7 @@ This document summarizes the architecture, tooling, and conventions of this repo
 
 ## Project Overview
 
-This is the personal website and blog of **Lucas Andrade** — a bilingual (English / Portuguese) portfolio and content site built with Next.js. The canonical domain is `https://olucasandrade.com`.
+This is the personal website and blog of **Lucas Andrade** — a bilingual (English / Portuguese) portfolio and content site built with Next.js. The canonical domain is `https://www.olucasandrade.com`.
 
 - **Framework:** Next.js 15 App Router, React 19, TypeScript
 - **Styling:** Tailwind CSS 3 with custom green color scale, dark mode via CSS class

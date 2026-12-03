@@ -16,6 +16,7 @@ import { Toc } from 'pliny/mdx-plugins'
 import Sidetoc from '@/components/sidetoc'
 import BlogStats from '@/components/blog/BlogStats'
 import JsonLd from '@/components/seo/JsonLd'
+import { publicUrl } from '@/lib/public-url'
 
 const editUrl = (path) => `${siteMetadata.siteRepo}/blob/main/data/${path}`
 const discussUrl = (path) =>
@@ -63,7 +64,7 @@ export default async function PostLayout({
           image: images?.[0]
             ? `${siteMetadata.siteUrl}${images[0]}`
             : `${siteMetadata.siteUrl}${siteMetadata.socialBanner}`,
-          url: `${siteMetadata.siteUrl}/${locale}/blog/${slug}`,
+          url: publicUrl(locale, `/blog/${slug}`),
         }}
       />
       <ScrollTopAndComment />
