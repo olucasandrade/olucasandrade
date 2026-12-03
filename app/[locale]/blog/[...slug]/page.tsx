@@ -11,6 +11,8 @@ import PostLayout from '@/layouts/PostLayout'
 import PostBanner from '@/layouts/PostBanner'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle } from '@/data/localeMetadata'
+import { alternatesFor } from 'app/[locale]/seo'
+import { publicUrl } from '@/lib/public-url'
 import { notFound } from 'next/navigation'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import Giscus from '@giscus/react'
@@ -92,9 +94,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
     }
   })
 
+  const postPath = `/blog/${dslug}`
+
   return {
     title: post.title,
     description: post.summary,
+    alternates: alternatesFor(locale, postPath),
     openGraph: {
       title: post.title,
       description: post.summary,
@@ -103,7 +108,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
       type: 'article',
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,
-      url: './',
+      url: publicUrl(locale, postPath),
       images: ogImages,
       authors: authors.length > 0 ? authors : [siteMetadata.author],
     },

@@ -1,9 +1,16 @@
+import { Metadata } from 'next'
 import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
+import { canonicalMetadata } from '../seo'
 import Timeline from '@/components/experience/Timeline'
 
 interface ExperiencePageProps {
   params: Promise<{ locale: LocaleTypes }>
+}
+
+export async function generateMetadata({ params }: ExperiencePageProps): Promise<Metadata> {
+  const { locale } = await params
+  return canonicalMetadata(locale, '/experience')
 }
 
 export default async function ExperiencePage({ params }: ExperiencePageProps) {

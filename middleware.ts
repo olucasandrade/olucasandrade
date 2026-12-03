@@ -10,11 +10,13 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith(`/${fallbackLng}/`) || pathname === `/${fallbackLng}`) {
     // e.g. incoming request is /en/about
     // The new URL is now /about
+    // 308: /en is not a public URL, so the redirect is permanent.
     return NextResponse.redirect(
       new URL(
         pathname.replace(`/${fallbackLng}`, pathname === `/${fallbackLng}` ? '/' : ''),
         request.url
-      )
+      ),
+      308
     )
   }
 

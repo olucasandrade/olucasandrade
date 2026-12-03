@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
 
   return genPageMetadata({
     title: project.title,
-    description: project.goal,
+    description: project.description || project.goal,
+    path: `/projects/${project.slug}`,
     params: { locale },
   })
 }

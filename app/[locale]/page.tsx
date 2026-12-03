@@ -5,12 +5,19 @@ import HeroSection from '@/components/home/HeroSection'
 import GitHubActivity from '@/components/home/GitHubActivity'
 import ExperienceSummary from '@/components/home/ExperienceSummary'
 import ContentSplit from '@/components/home/ContentSplit'
+import { Metadata } from 'next'
 import { LocaleTypes } from './i18n/settings'
+import { canonicalMetadata } from './seo'
 
 interface PageProps {
   params: Promise<{
     locale: LocaleTypes
   }>
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params
+  return canonicalMetadata(locale)
 }
 
 export default async function Page({ params }: PageProps) {

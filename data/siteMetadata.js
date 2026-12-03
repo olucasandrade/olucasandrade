@@ -7,7 +7,9 @@ const siteMetadata = {
     'Fullstack Engineer at Percona sharing insights about Python, Go, React, PostgreSQL, and system design',
   language: 'en',
   theme: 'system', // system, dark or light
-  siteUrl: 'https://olucasandrade.com',
+  // www is the host that returns 200. Apex olucasandrade.com 307s to www in the
+  // Vercel domain settings, which are not in this repo.
+  siteUrl: 'https://www.olucasandrade.com',
   siteRepo: 'https://github.com/olucasandrade/olucasandrade',
   siteLogo: '/static/images/logo.png',
   socialBanner: '/static/images/twitter-card.png',

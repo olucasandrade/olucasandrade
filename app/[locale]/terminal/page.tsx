@@ -1,9 +1,16 @@
+import { Metadata } from 'next'
 import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
+import { canonicalMetadata } from '../seo'
 import Terminal from '@/components/terminal/Terminal'
 
 interface TerminalPageProps {
   params: Promise<{ locale: LocaleTypes }>
+}
+
+export async function generateMetadata({ params }: TerminalPageProps): Promise<Metadata> {
+  const { locale } = await params
+  return canonicalMetadata(locale, '/terminal')
 }
 
 export default async function TerminalPage({ params }: TerminalPageProps) {
