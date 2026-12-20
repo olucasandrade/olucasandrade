@@ -7,7 +7,7 @@
     "#85e5a5",
     "#f1faf3"
   ],
-  "manifest": "data/share-cards.json",
+  "manifest": "lib/share-cards.json",
   "public": "public",
   "cards": {
     "en-home": {

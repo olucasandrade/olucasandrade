@@ -1,4 +1,4 @@
-import cards from '@/data/share-cards.json'
+import cards from './share-cards.json'
 import { publicPath } from '@/lib/public-url'
 
 export function shareImage(locale: string, path: string, title: string) {
