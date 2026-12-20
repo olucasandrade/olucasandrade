@@ -3,13 +3,13 @@ import { locales } from 'app/[locale]/i18n/settings'
 import { fallbackLng } from 'app/[locale]/i18n/locales'
 
 // Root files are served directly. Nested assets remain outside locale routing.
-const rootFiles = new Set(['/feed.xml', '/llms.txt', '/robots.txt', '/rss.xml', '/sitemap.xml'])
+const rootFiles = new Set(['/feed.xml', '/llms.txt', '/robots.txt', '/rss.xml'])
 
 export function middleware(request: NextRequest) {
   // Check if there is any supported locale in the pathname
   const pathname = request.nextUrl.pathname
 
-  if (/^\/[^/]+\.[^/]+$/.test(pathname)) {
+  if (pathname !== '/sitemap.xml' && /^\/[^/]+\.[^/]+$/.test(pathname)) {
     if (rootFiles.has(pathname)) return NextResponse.next()
     return new NextResponse('Not found', {
       status: 404,
@@ -31,6 +31,7 @@ export function middleware(request: NextRequest) {
     (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
   )
 
+  // The sitemap lives under the locale layout and needs the same rewrite as pages.
   if (pathnameIsMissingLocale) {
     // We are on the default locale
     // Rewrite so Next.js understands
