@@ -277,6 +277,8 @@ Never commit `.env` files. They are gitignored.
 
 The project is designed to deploy on **Vercel** (Next.js native, `.vercel` is gitignored). There is no Dockerfile. The build command is `bun run build`, output goes to `.next/`. Because the site uses `next/image` and edge OG images, ensure the platform supports Node.js and Edge runtimes.
 
+The public RSS URLs are `/feed.xml` and `/pt/feed.xml`. Keep `/en/feed.xml` for existing English subscribers. For rollbacks, deploy a revert that retains the feed generator and routes. Older deployment snapshots predate the new feed URLs and cannot serve those subscriptions.
+
 ## Common Tasks for Agents
 
 - **Add a blog post:** Create `data/blog/en/<slug>.mdx` and optionally `data/blog/pt/<slug>.mdx` with matching `slug` logic. Set `language`, `date`, `tags`, `authors`, `summary`, `images`. Run `bun run build`.

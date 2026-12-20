@@ -1,9 +1,8 @@
-import { writeFileSync, mkdirSync } from 'fs'
+import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import path from 'path'
 import { slug } from 'github-slugger'
 import { escape } from 'pliny/utils/htmlEscaper.js'
 import siteMetadata from '../data/siteMetadata.js'
-import tagData from '../app/[locale]/tag-data.json' with { type: 'json' }
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 
@@ -43,43 +42,52 @@ function directoryPrefix(locale) {
   return path.join('public', locale === defaultLocale ? '' : locale)
 }
 
-async function generateRSS(config, allBlogs, locale, page = 'feed.xml') {
-  const filteredPosts = allBlogs.filter((post) => post.language === locale)
-  const publishPosts = filteredPosts.filter((post) => post.draft !== true)
+function writeFeed(directory, rss) {
+  mkdirSync(directory, { recursive: true })
+  writeFileSync(path.join(directory, 'feed.xml'), rss)
+}
 
-  // RSS for blog posts
-  if (publishPosts.length > 0) {
-    const rss = generateRss(config, sortPosts(publishPosts), locale, page)
-    const directoryPath = directoryPrefix(locale)
-    mkdirSync(directoryPath, { recursive: true }) // Create the directory if it doesn't exist
-    writeFileSync(path.join(directoryPath, page), rss)
-    if (locale === defaultLocale) {
-      const legacyPath = path.join('public', locale)
-      mkdirSync(legacyPath, { recursive: true })
-      writeFileSync(path.join(legacyPath, page), rss)
-    }
-  }
-
-  // RSS for tag-specific posts
-  for (const tag of Object.keys(tagData[locale] ?? {})) {
-    const filteredTagPosts = publishPosts.filter((post) =>
-      post.tags.map((t) => slug(t)).includes(tag)
-    )
-    if (filteredTagPosts.length > 0) {
-      const rss = generateRss(config, sortPosts(filteredTagPosts), locale, `tags/${tag}/${page}`)
-      const rssPath = path.join(directoryPrefix(locale), 'tags', tag)
-      mkdirSync(rssPath, { recursive: true }) // Create the directory if it doesn't exist
-      writeFileSync(path.join(rssPath, page), rss)
+function removeWithdrawnTagFeeds(directory, activeTags) {
+  mkdirSync(directory, { recursive: true })
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isDirectory() || activeTags.has(entry.name)) continue
+    try {
+      unlinkSync(path.join(directory, entry.name, 'feed.xml'))
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
     }
   }
 }
 
-const rss = async () => {
-  const locales = [defaultLocale, secondLng]
-  for (const locale of locales) {
-    await generateRSS(siteMetadata, allBlogs, locale)
+function generateRSS(config, posts, locale) {
+  const published = sortPosts(posts.filter((post) => post.language === locale && !post.draft))
+  const directory = directoryPrefix(locale)
+  const feed = generateRss(config, published, locale)
+  writeFeed(directory, feed)
+  if (locale === defaultLocale) writeFeed(path.join('public', locale), feed)
+
+  const tagPosts = new Map()
+  for (const post of published) {
+    const tags = new Set((post.tags ?? []).map((tag) => slug(tag)).filter(Boolean))
+    for (const tag of tags) {
+      if (!tagPosts.has(tag)) tagPosts.set(tag, [])
+      tagPosts.get(tag).push(post)
+    }
+  }
+
+  const tagDirectory = path.join(directory, 'tags')
+  removeWithdrawnTagFeeds(tagDirectory, tagPosts)
+  for (const [tag, entries] of tagPosts) {
+    writeFeed(
+      path.join(tagDirectory, tag),
+      generateRss(config, entries, locale, `tags/${tag}/feed.xml`)
+    )
+  }
+}
+
+export default function rss(posts = allBlogs) {
+  for (const locale of [defaultLocale, secondLng]) {
+    generateRSS(siteMetadata, posts, locale)
   }
   console.log('RSS feeds generated...')
 }
-
-export default rss
