@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { useParams, usePathname } from 'next/navigation'
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
@@ -9,6 +10,7 @@ import Link from '../mdxcomponents/Link'
 import AuthorsMenu from './AuthorsMenu'
 import MobileNav from './MobileNav'
 import ThemeSwitch from '../theme/ThemeSwitch'
+import type { LocalizedRoutes } from '@/lib/translated-routes'
 import LangSwitch from '../langswitch'
 import SearchButton from '../search/SearchButton'
 import { useTranslation } from 'app/[locale]/i18n/client'
@@ -33,7 +35,7 @@ const PRIMARY_LINK_COUNT = 3
 const primaryNavLinks = navLinks.slice(0, PRIMARY_LINK_COUNT)
 const overflowNavLinks = navLinks.slice(PRIMARY_LINK_COUNT)
 
-const Header = () => {
+const Header = ({ translatedRoutes }: { translatedRoutes: Record<string, LocalizedRoutes> }) => {
   const locale = useParams()?.locale as LocaleTypes
   const { t } = useTranslation(locale, 'common')
   const pathname = usePathname()
@@ -50,7 +52,7 @@ const Header = () => {
     return (
       <Link
         key={link.title}
-        href={`/${locale}${link.href}`}
+        href={publicPath(locale, link.href)}
         aria-current={isSelected ? 'page' : undefined}
         className="flex transform-gpu items-center space-x-1 transition-transform duration-300"
       >
@@ -78,7 +80,7 @@ const Header = () => {
     <header className="sticky top-0 z-40 bg-white/75 backdrop-blur dark:bg-gray-900/75">
       <div className="flex items-center justify-between gap-4 py-6">
         <div>
-          <Link href={`/${locale}/`} aria-label={siteMetadata.headerTitle}>
+          <Link href={publicPath(locale)} aria-label={siteMetadata.headerTitle}>
             <motion.div
               className="flex items-center justify-between"
               whileHover={{ scale: 1.03 }}
@@ -130,7 +132,7 @@ const Header = () => {
                           return (
                             <MenuItem key={link.title}>
                               <Link
-                                href={`/${locale}${link.href}`}
+                                href={publicPath(locale, link.href)}
                                 aria-current={isSelected ? 'page' : undefined}
                                 className={`${
                                   isSelected
@@ -153,7 +155,7 @@ const Header = () => {
           )}
           <SearchButton />
           <ThemeSwitch />
-          <LangSwitch />
+          <LangSwitch translatedRoutes={translatedRoutes} />
           <MobileNav />
         </div>
       </div>

@@ -14,8 +14,15 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params
-  const { t } = await createTranslation(locale, 'videos')
-  return genPageMetadata({ title: t('title'), path: '/videos', params: { locale } })
+  return genPageMetadata({
+    title: locale === 'pt' ? 'Vídeos' : 'Engineering videos',
+    description:
+      locale === 'pt'
+        ? 'Demonstrações do terminal Vulto e da arquitetura do Kaptanto.'
+        : 'Watch the Vulto terminal demo and a walkthrough of Kaptanto’s architecture.',
+    path: '/videos',
+    params: { locale },
+  })
 }
 
 export default async function Videos({ params }: PageProps) {

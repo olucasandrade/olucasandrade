@@ -3,7 +3,7 @@ title: Kaptanto
 language: pt
 order: 1
 imgSrc: /static/images/kaptanto_logo.png
-href: https://github.com/olucasandrade/kaptanto
+href: https://kaptan.to/docs/docs-quickstart/
 goal: Pegar mudanças do banco em tempo real e encaminhar para onde quiser.
 stack:
   - Go
@@ -15,36 +15,16 @@ love: Dá pra usar CDC para um monte de coisa, e você ainda não percebeu... ai
 draft: false
 ---
 
-## O que faz
+O Kaptanto transforma inserções, atualizações e exclusões do Postgres e do MongoDB em um fluxo de eventos. No Postgres, ele lê o WAL por replicação lógica e pode enviar as alterações como NDJSON na saída padrão, por SSE ou por gRPC.
 
-O Kaptanto se conecta ao WAL do Postgres ou aos Change Streams do MongoDB e emite um stream unificado de eventos do banco. Você pode consumir esses eventos via stdout (NDJSON), HTTP Server-Sent Events ou gRPC.
+[Siga o guia de início rápido (em inglês)](https://kaptan.to/docs/docs-quickstart/) · [GitHub](https://github.com/olucasandrade/kaptanto)
 
-## Como usar
+## Veja uma alteração na saída padrão
 
-Execute o binário contra o seu banco e escolha uma saída:
-
-```bash
-kaptanto --source postgres --output sse --port 8080
-```
-
-Os consumidores se conectam e recebem eventos conforme as linhas são alteradas. Cursores são persistidos por consumidor, então reinícios retomam a partir do último evento confirmado.
-
-Encaminhe NDJSON para outra ferramenta:
+Com a replicação lógica habilitada e as permissões configuradas conforme o guia, informe a URI de conexão e selecione a tabela.
 
 ```bash
-kaptanto --source mongo --output ndjson | jq .
+kaptanto --source "postgres://localhost:5432/mydb" --tables public.orders --output stdout
 ```
 
-Ou se inscreva via gRPC a partir do seu próprio serviço:
-
-```go
-stream, _ := client.Subscribe(ctx, &kaptanto.Subscription{
-    Consumer: "payments-worker",
-})
-```
-
-Baixe um release para sua plataforma ou instale com Go:
-
-```bash
-go install github.com/olucasandrade/kaptanto@latest
-```
+Veja como lidei com snapshots, durabilidade e ordenação no [relato sobre CDC](/pt/blog/reagindo-em-real-time-a-atualizacoes-no-banco-de-dados) e no [vídeo de arquitetura (em inglês)](/pt/videos#kaptanto).

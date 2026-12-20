@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { useParams } from 'next/navigation'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import { useTranslation } from 'app/[locale]/i18n/client'
@@ -46,7 +47,7 @@ export default function ExperienceSummary() {
       </div>
       <div className="mt-4 text-right">
         <Link
-          href={`/${locale}/experience`}
+          href={publicPath(locale, '/experience')}
           className="text-sm font-medium text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
         >
           {t('seeAll')} &rarr;

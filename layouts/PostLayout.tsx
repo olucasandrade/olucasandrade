@@ -15,8 +15,7 @@ import Share from '@/components/share'
 import { Toc } from 'pliny/mdx-plugins'
 import Sidetoc from '@/components/sidetoc'
 import BlogStats from '@/components/blog/BlogStats'
-import JsonLd from '@/components/seo/JsonLd'
-import { publicUrl } from '@/lib/public-url'
+import { publicPath } from '@/lib/public-url'
 
 const editUrl = (path) => `${siteMetadata.siteRepo}/blob/main/data/${path}`
 const discussUrl = (path) =>
@@ -46,27 +45,12 @@ export default async function PostLayout({
   children,
   params: { locale },
 }: LayoutProps) {
-  const { filePath, path, slug, date, title, tags, language, series, toc, summary, images } =
-    content
+  const { filePath, path, slug, date, title, tags, language, series, toc, summary } = content
   const basePath = path.split('/')[0]
   const { t } = await createTranslation(locale, 'home')
   const tableOfContents: Toc = toc as unknown as Toc
   return (
     <>
-      <JsonLd
-        type="blogPosting"
-        locale={locale}
-        data={{
-          title,
-          datePublished: date,
-          dateModified: date,
-          description: summary,
-          image: images?.[0]
-            ? `${siteMetadata.siteUrl}${images[0]}`
-            : `${siteMetadata.siteUrl}${siteMetadata.socialBanner}`,
-          url: publicUrl(locale, `/blog/${slug}`),
-        }}
-      />
       <ScrollTopAndComment />
       <Sidetoc toc={tableOfContents} />
       <article>
@@ -100,7 +84,7 @@ export default async function PostLayout({
                   {authorDetails.map((author) => (
                     <li className="flex items-center space-x-2" key={author.name}>
                       {author.avatar && (
-                        <Link href={`/${locale}/about/${author.slug}`}>
+                        <Link href={publicPath(locale, `/about/${author.slug}`)}>
                           <Image
                             src={author.avatar}
                             width={38}
@@ -160,7 +144,7 @@ export default async function PostLayout({
                           {t('preva')}
                         </p>
                         <div className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
-                          <Link href={`/${locale}/blog/${prev.slug}`}>{prev.title}</Link>
+                          <Link href={publicPath(locale, `/blog/${prev.slug}`)}>{prev.title}</Link>
                         </div>
                       </div>
                     )}
@@ -170,7 +154,7 @@ export default async function PostLayout({
                           {t('nexta')}
                         </p>
                         <div className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
-                          <Link href={`/${locale}/blog/${next.slug}`}>{next.title}</Link>
+                          <Link href={publicPath(locale, `/blog/${next.slug}`)}>{next.title}</Link>
                         </div>
                       </div>
                     )}
@@ -179,7 +163,7 @@ export default async function PostLayout({
               </div>
               <div className="pt-4 xl:pt-8">
                 <Link
-                  href={`/${locale}/${basePath}`}
+                  href={publicPath(locale, `/${basePath}`)}
                   className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                   aria-label="Back to the blog"
                 >

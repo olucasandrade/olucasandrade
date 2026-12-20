@@ -1,7 +1,8 @@
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle, maindescription } from '@/data/localeMetadata'
-import { publicUrl } from '@/lib/public-url'
+import { publicPath, publicUrl } from '@/lib/public-url'
+import { translatedRoutes } from '@/lib/translated-routes'
 import { LocaleTypes } from './i18n/settings'
 
 interface PageSEOProps {
@@ -16,15 +17,16 @@ interface PageSEOProps {
 }
 
 export function alternatesFor(locale: string, path: string): Metadata['alternates'] {
+  const routes = translatedRoutes[publicPath(locale, path)]
   return {
     canonical: publicUrl(locale, path),
     languages: {
-      en: `${siteMetadata.siteUrl}/`,
-      pt: `${siteMetadata.siteUrl}/pt`,
-      'x-default': siteMetadata.siteUrl,
+      en: routes?.en && new URL(routes.en, siteMetadata.siteUrl).href,
+      pt: routes?.pt && new URL(routes.pt, siteMetadata.siteUrl).href,
+      'x-default': routes?.en && new URL(routes.en, siteMetadata.siteUrl).href,
     },
     types: {
-      'application/rss+xml': `${siteMetadata.siteUrl}/feed.xml`,
+      'application/rss+xml': publicUrl(locale, '/feed.xml'),
     },
   }
 }

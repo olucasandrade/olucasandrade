@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import React from 'react'
 import Link from '@/components/mdxcomponents/Link'
 import Tag from '@/components/tag'
@@ -48,7 +49,7 @@ const PostList: React.FC<PostListProps> = ({ posts, locale, maxDisplay, compact 
               className="py-3"
             >
               <Link
-                href={`/${locale}/blog/${slug}`}
+                href={publicPath(locale, `/blog/${slug}`)}
                 className="group flex flex-col gap-1 rounded-lg p-3 transition-colors hover:bg-gray-100/50 dark:hover:bg-gray-800/50"
               >
                 <h3 className="text-lg font-semibold leading-7 text-gray-900 group-hover:text-primary-600 dark:text-gray-100 dark:group-hover:text-primary-400">
@@ -97,7 +98,7 @@ const PostList: React.FC<PostListProps> = ({ posts, locale, maxDisplay, compact 
                       <div className="flex-1">
                         <h2 className="text-2xl font-bold leading-8 tracking-tight">
                           <Link
-                            href={`/${locale}/blog/${slug}`}
+                            href={publicPath(locale, `/blog/${slug}`)}
                             className="text-gray-900 dark:text-gray-100"
                           >
                             {title}
@@ -126,7 +127,7 @@ const PostList: React.FC<PostListProps> = ({ posts, locale, maxDisplay, compact 
                   </div>
                   <div className="text-base font-medium leading-6">
                     <Link
-                      href={`/${locale}/blog/${slug}`}
+                      href={publicPath(locale, `/blog/${slug}`)}
                       className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                       aria-label={`${t('more')}"${title}"`}
                     >

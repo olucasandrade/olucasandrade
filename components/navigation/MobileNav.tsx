@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { SVGProps, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
@@ -112,7 +113,7 @@ const MobileNav = () => {
               {visibleLinks.map((link) => (
                 <div key={link.title} className="px-12 py-4">
                   <Link
-                    href={`/${locale}${link.href}`}
+                    href={publicPath(locale, link.href)}
                     className="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-100"
                     onClick={onToggleNav}
                   >
@@ -162,7 +163,7 @@ const MobileNav = () => {
                               />
                             </div>
                             <Link
-                              href={`/${locale}/about/${slug}`}
+                              href={publicPath(locale, `/about/${slug}`)}
                               onClick={onToggleNav}
                               className="text-xl font-bold tracking-widest text-gray-900 dark:text-gray-100"
                             >
@@ -182,7 +183,11 @@ const MobileNav = () => {
                     const { name, language, slug } = author
                     if (language === locale) {
                       return (
-                        <Link href={`/${locale}/about/${slug}`} onClick={onToggleNav} key={name}>
+                        <Link
+                          href={publicPath(locale, `/about/${slug}`)}
+                          onClick={onToggleNav}
+                          key={name}
+                        >
                           {t('about')}
                         </Link>
                       )

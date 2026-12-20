@@ -149,7 +149,7 @@ Frontmatter fields used by `contentlayer.config.ts`:
 - `series` (`{ title, order }`)
 - `layout`, `bibliography`, `canonicalUrl`
 
-Computed fields include `slug`, `path`, `readingTime`, `toc`, and JSON-LD `structuredData`.
+Computed fields include `slug`, `path`, `readingTime`, and `toc`.
 
 ### Authors MDX (`data/authors/<locale>/<slug>.mdx`)
 

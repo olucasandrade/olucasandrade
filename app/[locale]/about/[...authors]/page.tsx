@@ -26,6 +26,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
 
   return genPageMetadata({
     title: `${t('about')} ${author.name}`,
+    description:
+      locale === 'pt'
+        ? 'Perfil de Lucas Andrade, engenheiro fullstack na Percona, autor e criador de ferramentas de código aberto.'
+        : 'Meet Lucas Andrade, a fullstack engineer at Percona, technical writer and open-source tool builder.',
     path: `/about/${authorSlug}`,
     params: { locale },
   })

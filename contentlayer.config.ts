@@ -134,6 +134,7 @@ export const Blog = defineDocumentType(() => ({
     lastmod: { type: 'date' },
     featured: { type: 'boolean' },
     draft: { type: 'boolean' },
+    translationKey: { type: 'string' },
     summary: { type: 'string' },
     images: { type: 'json' },
     authors: { type: 'list', of: { type: 'string' }, required: true },
@@ -143,35 +144,6 @@ export const Blog = defineDocumentType(() => ({
   },
   computedFields: {
     ...computedFields,
-
-    structuredData: {
-      type: 'json',
-      resolve: (doc) => {
-        // `slug` is a sibling computed field, so it is not on `doc` here.
-        const slug = doc._raw.flattenedPath.split('/').slice(2).join('/')
-        const prefix = doc.language === fallbackLng ? '' : `/${doc.language}`
-        return {
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: doc.title,
-          datePublished: doc.date,
-          dateModified: doc.lastmod || doc.date,
-          description: doc.summary,
-          image: doc.images ? doc.images[0] : siteMetadata.socialBanner,
-          url: `${siteMetadata.siteUrl}${prefix}/blog/${slug}`,
-          author: {
-            '@type': 'Person',
-            name: siteMetadata.author,
-            url: siteMetadata.siteUrl,
-          },
-          publisher: {
-            '@type': 'Person',
-            name: siteMetadata.author,
-            url: siteMetadata.siteUrl,
-          },
-        }
-      },
-    },
   },
 }))
 

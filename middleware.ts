@@ -11,13 +11,9 @@ export function middleware(request: NextRequest) {
     // e.g. incoming request is /en/about
     // The new URL is now /about
     // 308: /en is not a public URL, so the redirect is permanent.
-    return NextResponse.redirect(
-      new URL(
-        pathname.replace(`/${fallbackLng}`, pathname === `/${fallbackLng}` ? '/' : ''),
-        request.url
-      ),
-      308
-    )
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.slice(fallbackLng.length + 1) || '/'
+    return NextResponse.redirect(url, 308)
   }
 
   const pathnameIsMissingLocale = locales.every(
@@ -30,7 +26,9 @@ export function middleware(request: NextRequest) {
 
     // e.g. incoming request is /about
     // Tell Next.js it should pretend it's /en/about
-    return NextResponse.rewrite(new URL(`/${fallbackLng}${pathname}`, request.url))
+    const url = request.nextUrl.clone()
+    url.pathname = `/${fallbackLng}${pathname}`
+    return NextResponse.rewrite(url)
   }
 }
 

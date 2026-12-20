@@ -1,18 +1,17 @@
 ---
-title: 'You Just Need Postgres'
+title: 'When is PostgreSQL enough for a job queue?'
 date: '2026-02-26'
 language: en
+translationKey: you-just-need-postgres
 tags: ['databases', 'postgres', 'architecture', 'simplicity']
 authors: ['lucas-andrade']
 draft: false
-summary: 'Before you add Redis, Elasticsearch, MongoDB, and a message queue to your stack, stop. You might just need Postgres.'
+summary: 'When a PostgreSQL job queue is enough, how workers claim jobs, and what to test before adding a separate queue.'
 images: ['/static/images/you-just-need-postgres.png']
 ---
 
-Before you add Redis for caching, Elasticsearch for search, MongoDB for documents, and RabbitMQ for queues, stop for a second.
+PostgreSQL is a good starting point for a job queue when enqueueing and changing application data need to happen in the same transaction. In the interactive example, workers use `FOR UPDATE SKIP LOCKED` to claim jobs without waiting for locks held by other workers.
 
-You might just need Postgres.
+Before adopting the pattern, test retries, duplicate side effects and table growth under your expected load. If the queue has to scale independently without competing with application queries, compare what it would cost to move processing to a separate system.
 
-[youjustneedpostgres.com](https://youjustneedpostgres.com)
-
-The next time you're about to add a new technology to your architecture, ask yourself: **can Postgres already do this?** The answer is probably yes.
+See [the project and queue example](/projects/you-just-need-postgres).

@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
-import { canonicalMetadata } from '../seo'
+import { genPageMetadata } from '../seo'
 import Timeline from '@/components/experience/Timeline'
 
 interface ExperiencePageProps {
@@ -10,7 +10,15 @@ interface ExperiencePageProps {
 
 export async function generateMetadata({ params }: ExperiencePageProps): Promise<Metadata> {
   const { locale } = await params
-  return canonicalMetadata(locale, '/experience')
+  return genPageMetadata({
+    title: locale === 'pt' ? 'Experiência profissional' : 'Engineering experience',
+    description:
+      locale === 'pt'
+        ? 'Trajetória de Lucas Andrade em engenharia de software e ensino.'
+        : 'Lucas Andrade’s work in software engineering, database services and teaching.',
+    path: '/experience',
+    params: { locale },
+  })
 }
 
 export default async function ExperiencePage({ params }: ExperiencePageProps) {

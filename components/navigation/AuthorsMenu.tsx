@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import Image from 'next/image'
 import Link from 'next/link'
 import siteMetadata from '@/data/siteMetadata'
@@ -30,7 +31,7 @@ const AuthorsMenu = ({ className }: AuthorsMenuProps) => {
   const pathname = usePathname()
   const sections = pathname!.split('/')
   const lastSection = sections[sections.length - 1]
-  const filterSections = pathname !== `/${locale}` && pathname !== '/'
+  const filterSections = pathname !== publicPath(locale) && pathname !== '/'
 
   const authors = useMemo(
     () =>
@@ -81,7 +82,7 @@ const AuthorsMenu = ({ className }: AuthorsMenuProps) => {
                   height={25}
                 />
               </div>
-              <Link href={`/${locale}/about/${slug}`} onClick={closeMenu}>
+              <Link href={publicPath(locale, `/about/${slug}`)} onClick={closeMenu}>
                 {name}
               </Link>
             </div>
@@ -151,7 +152,7 @@ const AuthorsMenu = ({ className }: AuthorsMenuProps) => {
             const { name, slug } = author
             return (
               <Link
-                href={`/${locale}/about/${slug}`}
+                href={publicPath(locale, `/about/${slug}`)}
                 key={name}
                 className={`${
                   isSelected

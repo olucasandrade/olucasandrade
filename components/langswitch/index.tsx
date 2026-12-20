@@ -1,3 +1,4 @@
+import type { LocalizedRoutes } from '@/lib/translated-routes'
 import { useState, useRef, useCallback, useMemo } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useOuterClick } from '../util/useOuterClick'
@@ -15,39 +16,31 @@ import {
 } from '@headlessui/react'
 import { ChevronDownIcon } from './icon'
 
-const LangSwitch = () => {
+const LangSwitch = ({
+  translatedRoutes,
+}: {
+  translatedRoutes: Record<string, LocalizedRoutes>
+}) => {
   const pathname = usePathname()
-  const { locale, setLocale } = useLocale()
+  const { locale } = useLocale()
   const router = useRouter()
   const setSelectedTag = useTagStore((state) => state.setSelectedTag)
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
   const menubarRef = useRef<HTMLDivElement>(null)
   useOuterClick(menubarRef, () => setIsMenuOpen(false))
 
-  const handleLocaleChange = useCallback(
-    (newLocale: string): string => {
-      const segments = pathname!.split('/')
-      const localeIndex = segments.findIndex((segment) => locales.includes(segment as LocaleTypes))
-      if (localeIndex !== -1) {
-        segments[localeIndex] = newLocale
-      } else {
-        segments.splice(1, 0, newLocale)
-      }
-      const newPath = segments.join('/').replace(/\/$/, '')
-      return newPath
-    },
-    [pathname]
-  )
+  const route = pathname.replace(/^\/en(?:\/|$)/, '/') || '/'
+  const destinations = translatedRoutes[route]
 
   const handleLinkClick = useCallback(
-    (newLocale: string) => {
+    (newLocale: LocaleTypes) => {
+      const destination = destinations?.[newLocale]
+      if (!destination || locale === newLocale) return
       setSelectedTag('')
-      const resolvedUrl = handleLocaleChange(newLocale)
-      setLocale(newLocale as LocaleTypes) // Update the locale context
-      router.push(resolvedUrl)
+      router.push(destination)
       setIsMenuOpen(false)
     },
-    [handleLocaleChange, router, setSelectedTag, setLocale]
+    [destinations, locale, router, setSelectedTag]
   )
 
   const currentLocale = useMemo(() => locale.charAt(0).toUpperCase() + locale.slice(1), [locale])
@@ -84,12 +77,13 @@ const LangSwitch = () => {
               >
                 <RadioGroup>
                   <div className="m-0 list-none p-0 py-1" role="none">
-                    {locales.map((newLocale: string) => (
+                    {locales.map((newLocale) => (
                       <Radio key={newLocale} value={newLocale}>
-                        <MenuItem>
+                        <MenuItem disabled={!destinations?.[newLocale] || newLocale === locale}>
                           {({ focus }) => (
                             <button
                               onClick={() => handleLinkClick(newLocale)}
+                              disabled={!destinations?.[newLocale] || newLocale === locale}
                               className={`${
                                 focus
                                   ? 'bg-primary-50 text-primary-600 dark:bg-primary-900 dark:text-primary-300'

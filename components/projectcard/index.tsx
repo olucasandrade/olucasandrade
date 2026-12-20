@@ -1,3 +1,4 @@
+import { publicPath } from '@/lib/public-url'
 import { useEffect, useRef, useState } from 'react'
 import Link from '../mdxcomponents/Link'
 import { useParams } from 'next/navigation'
@@ -18,7 +19,7 @@ interface CardProps {
 const Card: React.FC<CardProps> = ({ title, goal, stack, love, slug }) => {
   const locale = useParams()?.locale as LocaleTypes
   const { t } = useTranslation(locale, 'projects')
-  const resolvedHref = `/${locale}/projects/${slug}`
+  const resolvedHref = publicPath(locale, `/projects/${slug}`)
 
   const cardRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion()

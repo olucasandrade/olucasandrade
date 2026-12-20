@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import JsonLd from '@/components/seo/JsonLd'
 import 'css/prism.css'
 import 'katex/dist/katex.css'
 import { Metadata } from 'next'
@@ -65,6 +68,16 @@ async function getPostFromParams({
   return post
 }
 
+function articleImage(post: Blog): string {
+  const images = typeof post.images === 'string' ? [post.images] : (post.images ?? [])
+  const cover = images.find((image) =>
+    image.startsWith('/') && !image.startsWith('//')
+      ? existsSync(join(process.cwd(), 'public', image))
+      : /^https:\/\//.test(image)
+  )
+  return new URL(cover ?? `/og?title=${encodeURIComponent(post.title)}`, siteMetadata.siteUrl).href
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata | undefined> {
   const { slug, locale } = await params
   const dslug = decodeURI(slug.join('/'))
@@ -84,15 +97,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
-  let imageList = [siteMetadata.socialBanner]
-  if (post.images) {
-    imageList = typeof post.images === 'string' ? [post.images] : post.images
-  }
-  const ogImages = imageList.map((img) => {
-    return {
-      url: img.includes('http') ? img : siteMetadata.siteUrl + img,
-    }
-  })
+  const image = articleImage(post)
 
   const postPath = `/blog/${dslug}`
 
@@ -100,6 +105,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
     title: post.title,
     description: post.summary,
     alternates: alternatesFor(locale, postPath),
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.summary,
+      images: [image],
+    },
     openGraph: {
       title: post.title,
       description: post.summary,
@@ -109,7 +120,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,
       url: publicUrl(locale, postPath),
-      images: ogImages,
+      images: [image],
       authors: authors.length > 0 ? authors : [siteMetadata.author],
     },
   }
@@ -144,21 +155,26 @@ export default async function Page({ params }: PageProps) {
     return coreContent(authorResults as Authors)
   })
   const mainContent = coreContent(post)
-  const jsonLd = post.structuredData
-  jsonLd['author'] = authorDetails.map((author) => {
-    return {
-      '@type': 'Person',
-      name: author.name,
-    }
-  })
-
   const Layout = layouts[post.layout || defaultLayout]
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        type="blogPosting"
+        locale={locale}
+        data={{
+          title: post.title,
+          description: post.summary,
+          datePublished: post.date,
+          dateModified: post.lastmod,
+          image: articleImage(post),
+          url: publicUrl(locale, `/blog/${post.slug}`),
+          language: locale,
+          authors: authorDetails.map((author) => {
+            const url = publicUrl('en', `/about/${author.slug}`)
+            return { '@type': 'Person', '@id': `${url}#person`, name: author.name, url }
+          }),
+        }}
       />
       <Layout
         content={mainContent}

@@ -1,3 +1,4 @@
+import { publicPath } from '@/lib/public-url'
 import { allVideos } from 'contentlayer/generated'
 import { createTranslation } from 'app/[locale]/i18n/server'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
@@ -45,7 +46,7 @@ export default async function ContentSplit({ posts, locale }: ContentSplitProps)
           {posts.length > MAX_POSTS && (
             <div className="mt-4 flex justify-end text-base font-medium leading-6">
               <Link
-                href={`/${locale}/blog`}
+                href={publicPath(locale, '/blog')}
                 className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                 aria-label={t('all')}
               >
@@ -67,7 +68,7 @@ export default async function ContentSplit({ posts, locale }: ContentSplitProps)
             </div>
             <div className="mt-4 text-right">
               <Link
-                href={`/${locale}/videos`}
+                href={publicPath(locale, '/videos')}
                 className="text-sm font-medium text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
               >
                 {t('allVideos')} &rarr;

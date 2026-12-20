@@ -7,7 +7,9 @@ import tagData from '../app/[locale]/tag-data.json' with { type: 'json' }
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 
-const defaultLocale = 'en'
+import localeConfig from '../app/[locale]/i18n/locales.js'
+
+const { fallbackLng: defaultLocale, secondLng } = localeConfig
 
 const generateRssItem = (config, post, locale) => `
   <item>
@@ -37,16 +39,25 @@ const generateRss = (config, posts, locale, page = 'feed.xml') => `
   </rss>
 `
 
+function directoryPrefix(locale) {
+  return path.join('public', locale === defaultLocale ? '' : locale)
+}
+
 async function generateRSS(config, allBlogs, locale, page = 'feed.xml') {
   const filteredPosts = allBlogs.filter((post) => post.language === locale)
   const publishPosts = filteredPosts.filter((post) => post.draft !== true)
 
   // RSS for blog posts
   if (publishPosts.length > 0) {
-    const rss = generateRss(config, sortPosts(publishPosts), locale)
-    const directoryPath = path.join('public', locale)
+    const rss = generateRss(config, sortPosts(publishPosts), locale, page)
+    const directoryPath = directoryPrefix(locale)
     mkdirSync(directoryPath, { recursive: true }) // Create the directory if it doesn't exist
     writeFileSync(path.join(directoryPath, page), rss)
+    if (locale === defaultLocale) {
+      const legacyPath = path.join('public', locale)
+      mkdirSync(legacyPath, { recursive: true })
+      writeFileSync(path.join(legacyPath, page), rss)
+    }
   }
 
   // RSS for tag-specific posts
@@ -56,7 +67,7 @@ async function generateRSS(config, allBlogs, locale, page = 'feed.xml') {
     )
     if (filteredTagPosts.length > 0) {
       const rss = generateRss(config, sortPosts(filteredTagPosts), locale, `tags/${tag}/${page}`)
-      const rssPath = path.join('public', locale, 'tags', tag)
+      const rssPath = path.join(directoryPrefix(locale), 'tags', tag)
       mkdirSync(rssPath, { recursive: true }) // Create the directory if it doesn't exist
       writeFileSync(path.join(rssPath, page), rss)
     }
@@ -64,7 +75,7 @@ async function generateRSS(config, allBlogs, locale, page = 'feed.xml') {
 }
 
 const rss = async () => {
-  const locales = ['en', 'fr']
+  const locales = [defaultLocale, secondLng]
   for (const locale of locales) {
     await generateRSS(siteMetadata, allBlogs, locale)
   }

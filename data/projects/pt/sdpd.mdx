@@ -3,35 +3,24 @@ title: SDPD — Systems Design Police Department
 language: pt
 order: 2
 imgSrc: /static/images/sdpd_logo.png
-href: https://github.com/olucasandrade/sdpd
+href: https://sdpd.live/pt-br/case/case-01
 goal: Aprender sistemas distribuídos resolvendo cenas de crime.
 stack:
-  - Next.js
+  - React
+  - Vite
   - TypeScript
-  - MDX
 love: Eu amo system design e amo ajudar a comunidade. Então é o mashup perfeito.
 draft: false
 ---
 
-## O que faz
+O SDPD ensina sistemas distribuídos com investigações interativas. Você lê o relatório, inspeciona pistas e diagnostica a causa raiz antes de recomendar uma correção.
 
-O SDPD é uma plataforma de aprendizado gamificada com 33 casos interativos no estilo detetive. Cada caso te coloca na cena de uma falha de sistema — você investiga pistas, diagnostica a causa raiz e recomenda uma correção.
+[Jogue o primeiro caso](https://sdpd.live/pt-br/case/case-01) · [GitHub](https://github.com/olucasandrade/sdpd)
 
-## Como usar
+## O que você vai investigar
 
-Abra um caso, leia o relatório do incidente, inspecione as pistas e envie seu diagnóstico. Os casos cobrem replicação, modelos de consistência, estratégias de cache, mensageria e mais.
+- **Caso 04** reúne dois líderes após uma partição de rede.
+- **Caso 17** investiga conteúdo desatualizado em uma CDN.
+- **Caso 31** explora leituras fantasmas durante um relatório.
 
-Inicie o servidor local:
-
-```bash
-git clone https://github.com/olucasandrade/sdpd.git
-cd sdpd
-pnpm install
-pnpm dev
-```
-
-Experimente alguns casos de exemplo:
-
-- **Caso 04**: Um cache stampede derruba uma página de promoção relâmpago.
-- **Caso 17**: Um bug de eleição de líder causa split-brain em um banco replicado.
-- **Caso 31**: Um backlog de mensagens desencadeia timeouts em cascata.
+O progresso desbloqueia os casos seguintes. Para experimentar falhas sem seguir a sequência, abra o [simulador de caos](https://sdpd.live/pt-br/chaos).

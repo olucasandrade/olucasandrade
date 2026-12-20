@@ -16,28 +16,24 @@ function getWebsiteSchema() {
     name: siteMetadata.title,
     url: siteMetadata.siteUrl,
     description: siteMetadata.description,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteMetadata.siteUrl}/blog?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   }
 }
+
+const authorUrl = `${siteMetadata.siteUrl}/about/lucas-andrade`
+const authorId = `${authorUrl}#person`
 
 function getPersonSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': authorId,
     name: siteMetadata.author,
     jobTitle: 'Fullstack Engineer',
     worksFor: {
       '@type': 'Organization',
       name: 'Percona',
     },
-    url: siteMetadata.siteUrl,
+    url: authorUrl,
     sameAs: [siteMetadata.github, siteMetadata.linkedin, siteMetadata.twitter].filter(Boolean),
     image: `${siteMetadata.siteUrl}/static/images/avatar.png`,
   }
@@ -49,20 +45,13 @@ function getBlogPostingSchema(data: Record<string, unknown>) {
     '@type': 'BlogPosting',
     headline: data.title,
     datePublished: data.datePublished,
-    dateModified: data.dateModified || data.datePublished,
+    dateModified: data.dateModified,
     description: data.description,
     image: data.image || `${siteMetadata.siteUrl}${siteMetadata.socialBanner}`,
     url: data.url,
-    author: {
-      '@type': 'Person',
-      name: siteMetadata.author,
-      url: siteMetadata.siteUrl,
-    },
-    publisher: {
-      '@type': 'Person',
-      name: siteMetadata.author,
-      url: siteMetadata.siteUrl,
-    },
+    inLanguage: data.language,
+    author: data.authors,
+    publisher: { '@id': authorId },
   }
 }
 
@@ -80,10 +69,6 @@ function getBreadcrumbSchema(data: Record<string, unknown>) {
   }
 }
 
-// Note: JSON.stringify produces safe output for script tags - it escapes
-// special characters like </script> and HTML entities, making it safe for
-// embedding in <script type="application/ld+json"> without additional sanitization.
-// All input data comes from trusted internal sources (siteMetadata, contentlayer).
 export default function JsonLd({ type, locale, data = {} }: JsonLdProps) {
   let schema: Record<string, unknown>
 
@@ -107,7 +92,7 @@ export default function JsonLd({ type, locale, data = {} }: JsonLdProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
     />
   )
 }
