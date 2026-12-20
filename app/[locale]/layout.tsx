@@ -72,10 +72,7 @@ export async function generateMetadata({
       },
     },
     icons: {
-      icon: [
-        { url: '/static/favicons/favicon.ico' },
-        { url: '/static/favicons/favicon.png', type: 'image/png' },
-      ],
+      icon: [{ url: '/static/favicons/favicon.ico' }],
       other: [
         { rel: 'mask-icon', url: '/static/favicons/safari-pinned-tab.svg', color: '#16a34a' },
       ],
