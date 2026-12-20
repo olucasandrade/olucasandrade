@@ -1,18 +1,17 @@
 ---
-title: 'Você só precisa de postgres'
+title: 'Quando o PostgreSQL basta para uma fila de tarefas?'
 date: '2026-02-26'
 language: pt
+translationKey: you-just-need-postgres
 tags: ['databases', 'postgres', 'architecture', 'simplicity']
 authors: ['lucas-andrade']
 draft: false
-summary: 'Antes de adicionar Redis, Elasticsearch, MongoDB e uma fila de mensagens no seu stack, pare. Talvez você só precise de Postgres.'
+summary: 'Quando usar uma fila no PostgreSQL, como os workers reservam tarefas e o que testar antes de separar a fila.'
 images: ['/static/images/you-just-need-postgres.png']
 ---
 
-Antes de adicionar Redis para cache, Elasticsearch para busca, MongoDB para documentos e RabbitMQ para filas, pare por um segundo.
+Uma fila em PostgreSQL é um bom ponto de partida quando você precisa gravar a tarefa e a alteração da aplicação na mesma transação. No exemplo interativo, os workers usam `FOR UPDATE SKIP LOCKED` para reservar tarefas sem esperar pelos locks dos outros workers.
 
-Talvez você só precise de Postgres.
+Antes de adotar a solução, teste novas tentativas, efeitos duplicados e o crescimento da tabela sob a carga esperada. Se a fila precisar escalar sem competir com as consultas da aplicação, compare os custos de separar o processamento.
 
-[youjustneedpostgres.com](https://youjustneedpostgres.com)
-
-Da próxima vez que você for adicionar um banco novo na sua arquitetura, se pergunte: **o Postgres já faz isso?** A resposta provavelmente é sim.
+Veja [o projeto e o exemplo de fila](/pt/projects/you-just-need-postgres).

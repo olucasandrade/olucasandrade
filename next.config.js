@@ -69,6 +69,9 @@ module.exports = () => {
         },
       ],
     },
+    async redirects() {
+      return [{ source: '/rss.xml', destination: '/feed.xml', permanent: false }]
+    },
     async headers() {
       return [
         {

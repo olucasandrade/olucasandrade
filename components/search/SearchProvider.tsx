@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { ReactNode } from 'react'
 import { KBarSearchProvider } from './kbar'
 import { useParams, useRouter } from 'next/navigation'
@@ -32,7 +33,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
       keywords: '',
       shortcut: [],
       section: locale === fallbackLng ? 'Authors' : 'Auteurs',
-      perform: () => router.push(`/${locale}/about/${slug}`),
+      perform: () => router.push(publicPath(locale, `/about/${slug}`)),
       icon: (
         <i>
           <AboutIcon />
@@ -52,7 +53,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: locale === fallbackLng ? 'About' : 'Sobre',
             keywords: '',
             section: locale === fallbackLng ? 'Navigate' : 'Navegar',
-            perform: () => router.push(`/${locale}/about`),
+            perform: () => router.push(publicPath(locale, '/about')),
             icon: (
               <i>
                 <AboutIcon />
@@ -74,7 +75,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: locale === fallbackLng ? 'Home' : 'Início',
             keywords: '',
             section: navigationSection,
-            perform: () => router.push(`/${locale}`),
+            perform: () => router.push(publicPath(locale)),
             icon: (
               <i>
                 <HomeIcon />
@@ -86,7 +87,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: locale === fallbackLng ? 'Blog' : 'Blog',
             keywords: '',
             section: navigationSection,
-            perform: () => router.push(`/${locale}/blog`),
+            perform: () => router.push(publicPath(locale, '/blog')),
             icon: (
               <i>
                 <BlogIcon />
@@ -98,7 +99,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: locale === fallbackLng ? 'Tags' : 'Tags',
             keywords: '',
             section: navigationSection,
-            perform: () => router.push(`/${locale}/tags`),
+            perform: () => router.push(publicPath(locale, '/tags')),
             icon: (
               <i>
                 <TagsIcon />
@@ -110,7 +111,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: locale === fallbackLng ? 'Projects' : 'Projetos',
             keywords: '',
             section: navigationSection,
-            perform: () => router.push(`/${locale}/projects`),
+            perform: () => router.push(publicPath(locale, '/projects')),
             icon: (
               <i>
                 <ProjectsIcon />
@@ -122,7 +123,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: locale === fallbackLng ? 'Experience' : 'Experiência',
             keywords: 'work career jobs timeline',
             section: navigationSection,
-            perform: () => router.push(`/${locale}/experience`),
+            perform: () => router.push(publicPath(locale, '/experience')),
             icon: (
               <i>
                 <AboutIcon />
@@ -134,7 +135,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
             name: 'Terminal',
             keywords: 'cli command line games',
             section: navigationSection,
-            perform: () => router.push(`/${locale}/terminal`),
+            perform: () => router.push(publicPath(locale, '/terminal')),
             icon: (
               <i>
                 <BlogIcon />
@@ -152,7 +153,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
               keywords: post?.summary || '',
               section: t('content'),
               subtitle: post.tags.join(', '),
-              perform: () => router.push(`/${locale}/blog/${post.slug}`),
+              perform: () => router.push(publicPath(locale, `/blog/${post.slug}`)),
             }))
         },
       }}

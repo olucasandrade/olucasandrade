@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { useCallback } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
@@ -20,7 +21,7 @@ const Tag = ({ text }: Props) => {
 
   return (
     <Link
-      href={`/${locale}/blog`}
+      href={publicPath(locale, '/blog')}
       onClick={handleClick}
       className="mr-3 cursor-pointer text-sm font-medium uppercase text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
     >

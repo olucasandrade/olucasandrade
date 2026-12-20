@@ -1,3 +1,4 @@
+import { publicPath } from '@/lib/public-url'
 import Link from '@/components/mdxcomponents/Link'
 import siteMetadata from '@/data/siteMetadata'
 import NewsletterForm from '@/components/newletter/NewsletterForm'
@@ -34,7 +35,7 @@ export default async function HomeLayout({ posts, params: { locale } }: HomeProp
       {posts.length > MAX_DISPLAY && (
         <div className="flex justify-end text-base font-medium leading-6">
           <Link
-            href={`/${locale}/blog`}
+            href={publicPath(locale, '/blog')}
             className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
             aria-label={t('all')}
           >

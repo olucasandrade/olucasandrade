@@ -13,9 +13,12 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params
-  const { t } = await createTranslation(locale, 'projects')
   return genPageMetadata({
-    title: t('title'),
+    title: locale === 'pt' ? 'Projetos' : 'Open-source projects',
+    description:
+      locale === 'pt'
+        ? 'Conheça os projetos de Lucas Andrade para bancos de dados, sistemas distribuídos e terminais.'
+        : 'Explore Lucas Andrade’s projects for databases, distributed systems education and the macOS terminal.',
     path: '/projects',
     params: { locale },
   })

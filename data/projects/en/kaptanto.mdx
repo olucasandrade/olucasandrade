@@ -3,7 +3,7 @@ title: Kaptanto
 language: en
 order: 1
 imgSrc: /static/images/kaptanto_logo.png
-href: https://github.com/olucasandrade/kaptanto
+href: https://kaptan.to/docs/docs-quickstart/
 goal: Capture database changes as a real-time stream and pipe them wherever you want.
 stack:
   - Go
@@ -15,36 +15,16 @@ love: You can use CDCs for a lot of things, and didn't noticed... yet.
 draft: false
 ---
 
-## What it does
+Kaptanto streams inserts, updates and deletes from Postgres and MongoDB. For Postgres, it reads the write-ahead log through logical replication and can deliver changes as newline-delimited JSON on stdout, over SSE, or over gRPC.
 
-Kaptanto connects to Postgres WAL or MongoDB Change Streams and emits a unified stream of database events. You can consume those events via stdout (NDJSON), HTTP Server-Sent Events, or gRPC.
+[Run the quick start](https://kaptan.to/docs/docs-quickstart/) · [GitHub](https://github.com/olucasandrade/kaptanto)
 
-## How to use
+## Stream one table to stdout
 
-Run the binary against your database and pick an output:
-
-```bash
-kaptanto --source postgres --output sse --port 8080
-```
-
-Consumers connect and receive events as rows change. Cursors are persisted per consumer, so restarts resume from the last acknowledged event.
-
-Pipe NDJSON into another tool:
+Enable logical replication and grant the permissions in the quick start. Then provide the connection URI and select a table.
 
 ```bash
-kaptanto --source mongo --output ndjson | jq .
+kaptanto --source "postgres://localhost:5432/mydb" --tables public.orders --output stdout
 ```
 
-Subscribe over gRPC from your own service:
-
-```go
-stream, _ := client.Subscribe(ctx, &kaptanto.Subscription{
-    Consumer: "payments-worker",
-})
-```
-
-Download a release for your platform, or install with Go:
-
-```bash
-go install github.com/olucasandrade/kaptanto@latest
-```
+See how I handled snapshots, durability and ordering in the [CDC build story](/blog/reacting-to-database-changes-in-real-time) and the [architecture video](/videos#kaptanto).

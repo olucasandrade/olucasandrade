@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import Link from '../mdxcomponents/Link'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle } from '@/data/localeMetadata'
@@ -54,7 +55,7 @@ export default function Footer() {
             <div>{` • `}</div>
             <div>{`© ${new Date().getFullYear()}`}</div>
             <div>{` • `}</div>
-            <Link href="/">{maintitle[locale]}</Link>
+            <Link href={publicPath(locale)}>{maintitle[locale]}</Link>
           </div>
           <div className="mb-4 text-sm text-gray-500 dark:text-gray-400">
             <Link href="https://github.com/PxlSyl/tailwind-nextjs-starter-blog-i18n">
@@ -63,7 +64,7 @@ export default function Footer() {
           </div>
           <div className="mb-8">
             <Link
-              href={`/${locale}/terminal`}
+              href={publicPath(locale, '/terminal')}
               className="font-mono text-xs text-gray-400 hover:text-primary-500"
             >
               $ {t('terminalHint')} &rarr;

@@ -32,6 +32,8 @@ type SocialIconProps = {
 const SocialIcon = ({ kind, href, size = 8 }: SocialIconProps) => {
   const SocialSvg = components[kind]
 
+  if (!href && !(kind === 'mail' && siteMetadata.formspree === true)) return null
+
   return (
     <>
       {kind === 'mail' && !href && siteMetadata.formspree === true ? (

@@ -1,0 +1,18 @@
+# Lucas Andrade
+
+> Bilingual portfolio and technical blog by Lucas Andrade, a fullstack engineer at Percona who builds database tooling and open-source software.
+
+## Profile and original writing
+
+- [About Lucas Andrade](https://www.olucasandrade.com/about/lucas-andrade)
+- [Sobre Lucas Andrade](https://www.olucasandrade.com/pt/about/lucas-andrade)
+- [Building Percona Database Service](https://www.olucasandrade.com/blog/your-cloud-our-brains)
+- [Building a database change data capture tool](https://www.olucasandrade.com/blog/reacting-to-database-changes-in-real-time)
+- [Artigos em português](https://www.olucasandrade.com/pt/blog)
+
+## Projects
+
+- [Kaptanto](https://www.olucasandrade.com/projects/kaptanto): Stream database changes from Postgres and MongoDB.
+- [SDPD](https://www.olucasandrade.com/projects/sdpd): Learn distributed systems by investigating interactive cases.
+- [You Just Need Postgres](https://www.olucasandrade.com/projects/you-just-need-postgres): Explore interactive Postgres architecture examples.
+- [Vulto](https://www.olucasandrade.com/projects/vulto): A native macOS terminal built on Ghostty.

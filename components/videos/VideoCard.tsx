@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { formatDate } from 'pliny/utils/formatDate'
@@ -26,6 +27,7 @@ export default function VideoCard({ video, locale }: VideoCardProps) {
 
   return (
     <motion.article
+      id={video.relatedProject?.split('/').at(-1)}
       variants={fadeUp}
       className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200/60 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:border-primary-500/40 hover:shadow-primary-glow dark:border-gray-700/60 dark:bg-gray-800/80"
     >
@@ -64,7 +66,7 @@ export default function VideoCard({ video, locale }: VideoCardProps) {
           <div className="mt-1 flex flex-col gap-1">
             {video.relatedPost && (
               <Link
-                href={`/${locale}/blog/${video.relatedPost}`}
+                href={publicPath(locale, `/blog/${video.relatedPost}`)}
                 className="text-sm font-medium text-primary-500 transition-colors hover:text-primary-600 dark:hover:text-primary-400"
               >
                 &rarr; {t('relatedPost')}
@@ -72,7 +74,11 @@ export default function VideoCard({ video, locale }: VideoCardProps) {
             )}
             {video.relatedProject && (
               <Link
-                href={video.relatedProject}
+                href={
+                  video.relatedProject.startsWith('/')
+                    ? publicPath(locale, video.relatedProject)
+                    : video.relatedProject
+                }
                 className="text-sm font-medium text-primary-500 transition-colors hover:text-primary-600 dark:hover:text-primary-400"
               >
                 &rarr; {t('relatedProject')}

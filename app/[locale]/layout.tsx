@@ -4,6 +4,8 @@ import 'pliny/search/algolia.css'
 import { Space_Grotesk } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider } from '@/components/search/SearchProvider'
+import { publicUrl } from '@/lib/public-url'
+import { translatedRoutes } from '@/lib/translated-routes'
 import Header from '@/components/navigation/Header'
 import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/navigation/Footer'
@@ -65,20 +67,12 @@ export async function generateMetadata({
       // Relative "./" follows the internal /[locale] route (/en/...), which redirects.
       // Indexed pages replace this with an absolute public URL.
       canonical: './',
-      languages: {
-        en: `${siteMetadata.siteUrl}/`,
-        pt: `${siteMetadata.siteUrl}/pt`,
-        'x-default': siteMetadata.siteUrl,
-      },
       types: {
-        'application/rss+xml': `${siteMetadata.siteUrl}/feed.xml`,
+        'application/rss+xml': publicUrl(locale, '/feed.xml'),
       },
     },
     icons: {
-      icon: [
-        { url: '/static/favicons/favicon.ico' },
-        { url: '/static/favicons/favicon.png', type: 'image/png' },
-      ],
+      icon: [{ url: '/static/favicons/favicon.ico' }],
       other: [
         { rel: 'mask-icon', url: '/static/favicons/safari-pinned-tab.svg', color: '#16a34a' },
       ],
@@ -139,7 +133,7 @@ export default async function RootLayout({
               <SectionContainer>
                 <div className="flex min-h-screen flex-col justify-between font-sans">
                   <SearchProvider>
-                    <Header />
+                    <Header translatedRoutes={translatedRoutes} />
                     <main id="main-content" className="mb-auto">
                       <PageTransition>{children}</PageTransition>
                     </main>

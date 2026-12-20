@@ -1,3 +1,4 @@
+import { publicPath } from '@/lib/public-url'
 import { ReactNode } from 'react'
 import { formatDate } from 'pliny/utils/formatDate'
 import { CoreContent } from 'pliny/utils/contentlayer'
@@ -70,7 +71,7 @@ export default async function PostLayout({
                   {prev && prev.slug && (
                     <div className="pt-4 xl:pt-8">
                       <Link
-                        href={`/${locale}/blog/${prev.slug}`}
+                        href={publicPath(locale, `/blog/${prev.slug}`)}
                         className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                         aria-label={`Previous post: ${prev.title}`}
                       >
@@ -81,7 +82,7 @@ export default async function PostLayout({
                   {next && next.slug && (
                     <div className="pt-4 xl:pt-8">
                       <Link
-                        href={`/${locale}/blog/${next.slug}`}
+                        href={publicPath(locale, `/blog/${next.slug}`)}
                         className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                         aria-label={`Next post: ${next.title}`}
                       >

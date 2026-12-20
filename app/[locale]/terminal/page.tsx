@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
-import { canonicalMetadata } from '../seo'
+import { genPageMetadata } from '../seo'
 import Terminal from '@/components/terminal/Terminal'
 
 interface TerminalPageProps {
@@ -10,7 +10,15 @@ interface TerminalPageProps {
 
 export async function generateMetadata({ params }: TerminalPageProps): Promise<Metadata> {
   const { locale } = await params
-  return canonicalMetadata(locale, '/terminal')
+  return genPageMetadata({
+    title: locale === 'pt' ? 'Terminal interativo' : 'Interactive terminal',
+    description:
+      locale === 'pt'
+        ? 'Explore os projetos e artigos de Lucas Andrade em um terminal interativo.'
+        : 'Explore Lucas Andrade’s projects and articles in an interactive browser terminal.',
+    path: '/terminal',
+    params: { locale },
+  })
 }
 
 export default async function TerminalPage({ params }: TerminalPageProps) {

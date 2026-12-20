@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import Link from 'next/link'
 import { Card, CardHeader, CardTitle, CardContent } from './seriesCard'
 import { useTranslation } from 'app/[locale]/i18n/client'
@@ -39,7 +40,7 @@ export const PostSeriesBox = ({ data }: PostSeriesProps) => {
               ) : (
                 <Link
                   className="transition-colors duration-200 ease-in-out hover:text-primary-500 dark:hover:text-primary-500"
-                  href={`/${locale}/blog/${p.slug}`}
+                  href={publicPath(locale, `/blog/${p.slug}`)}
                 >
                   {p.title}
                 </Link>

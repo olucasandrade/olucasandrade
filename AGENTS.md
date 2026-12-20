@@ -149,7 +149,7 @@ Frontmatter fields used by `contentlayer.config.ts`:
 - `series` (`{ title, order }`)
 - `layout`, `bibliography`, `canonicalUrl`
 
-Computed fields include `slug`, `path`, `readingTime`, `toc`, and JSON-LD `structuredData`.
+Computed fields include `slug`, `path`, `readingTime`, and `toc`.
 
 ### Authors MDX (`data/authors/<locale>/<slug>.mdx`)
 
@@ -276,6 +276,8 @@ Never commit `.env` files. They are gitignored.
 ## Deployment
 
 The project is designed to deploy on **Vercel** (Next.js native, `.vercel` is gitignored). There is no Dockerfile. The build command is `bun run build`, output goes to `.next/`. Because the site uses `next/image` and edge OG images, ensure the platform supports Node.js and Edge runtimes.
+
+The public RSS URLs are `/feed.xml` and `/pt/feed.xml`. Keep `/en/feed.xml` for existing English subscribers. For rollbacks, deploy a revert that retains the feed generator and routes. Older deployment snapshots predate the new feed URLs and cannot serve those subscriptions.
 
 ## Common Tasks for Agents
 

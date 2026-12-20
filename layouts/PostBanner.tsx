@@ -1,3 +1,4 @@
+import { publicPath } from '@/lib/public-url'
 import { ReactNode } from 'react'
 import Image from '@/components/mdxcomponents/Image'
 import Bleed from 'pliny/ui/Bleed'
@@ -72,7 +73,7 @@ export default function PostMinimal({
                 {prev && prev.slug && (
                   <div className="pt-4 xl:pt-8">
                     <Link
-                      href={`/${locale}/blog/${prev.slug}`}
+                      href={publicPath(locale, `/blog/${prev.slug}`)}
                       className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                       aria-label={`Previous post: ${prev.title}`}
                     >
@@ -83,7 +84,7 @@ export default function PostMinimal({
                 {next && next.slug && (
                   <div className="pt-4 xl:pt-8">
                     <Link
-                      href={`/${locale}/blog/${next.slug}`}
+                      href={publicPath(locale, `/blog/${next.slug}`)}
                       className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
                       aria-label={`Next post: ${next.title}`}
                     >

@@ -7,11 +7,12 @@ import { fallbackLng } from 'app/[locale]/i18n/locales'
  * Relative metadata such as `./` resolves against the internal `/en/...` route,
  * which redirects, so canonical and og:url must use this helper.
  */
-export function publicUrl(locale: string, path = ''): string {
-  let suffix = path
-  if (!suffix || suffix === '/') suffix = ''
-  else if (!suffix.startsWith('/')) suffix = `/${suffix}`
-
+export function publicPath(locale: string, path = ''): string {
+  const suffix = path === '/' || !path ? '' : path.startsWith('/') ? path : `/${path}`
   const prefix = locale === fallbackLng ? '' : `/${locale}`
-  return `${siteMetadata.siteUrl}${prefix}${suffix}`
+  return `${prefix}${suffix}` || '/'
+}
+
+export function publicUrl(locale: string, path = ''): string {
+  return new URL(publicPath(locale, path), siteMetadata.siteUrl).href
 }

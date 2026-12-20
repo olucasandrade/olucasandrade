@@ -1,13 +1,14 @@
-import { writeFileSync, mkdirSync } from 'fs'
+import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import path from 'path'
 import { slug } from 'github-slugger'
 import { escape } from 'pliny/utils/htmlEscaper.js'
 import siteMetadata from '../data/siteMetadata.js'
-import tagData from '../app/[locale]/tag-data.json' with { type: 'json' }
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 
-const defaultLocale = 'en'
+import localeConfig from '../app/[locale]/i18n/locales.js'
+
+const { fallbackLng: defaultLocale, secondLng } = localeConfig
 
 const generateRssItem = (config, post, locale) => `
   <item>
@@ -17,7 +18,7 @@ const generateRssItem = (config, post, locale) => `
     ${post.summary ? `<description>${escape(post.summary)}</description>` : ''}
     ${post.date ? `<pubDate>${new Date(post.date).toUTCString()}</pubDate>` : ''}
     <author>${config.email} (${config.author})</author>
-    ${post.tags ? post.tags.map((t) => `<category>${t}</category>`).join('') : ''}
+    ${post.tags ? post.tags.map((t) => `<category>${escape(t)}</category>`).join('') : ''}
   </item>
 `
 
@@ -37,38 +38,56 @@ const generateRss = (config, posts, locale, page = 'feed.xml') => `
   </rss>
 `
 
-async function generateRSS(config, allBlogs, locale, page = 'feed.xml') {
-  const filteredPosts = allBlogs.filter((post) => post.language === locale)
-  const publishPosts = filteredPosts.filter((post) => post.draft !== true)
+function directoryPrefix(locale) {
+  return path.join('public', locale === defaultLocale ? '' : locale)
+}
 
-  // RSS for blog posts
-  if (publishPosts.length > 0) {
-    const rss = generateRss(config, sortPosts(publishPosts), locale)
-    const directoryPath = path.join('public', locale)
-    mkdirSync(directoryPath, { recursive: true }) // Create the directory if it doesn't exist
-    writeFileSync(path.join(directoryPath, page), rss)
-  }
+function writeFeed(directory, rss) {
+  mkdirSync(directory, { recursive: true })
+  writeFileSync(path.join(directory, 'feed.xml'), rss)
+}
 
-  // RSS for tag-specific posts
-  for (const tag of Object.keys(tagData)) {
-    const filteredTagPosts = publishPosts.filter((post) =>
-      post.tags.map((t) => slug(t)).includes(tag)
-    )
-    if (filteredTagPosts.length > 0) {
-      const rss = generateRss(config, sortPosts(filteredTagPosts), locale, `tags/${tag}/${page}`)
-      const rssPath = path.join('public', locale, 'tags', tag)
-      mkdirSync(rssPath, { recursive: true }) // Create the directory if it doesn't exist
-      writeFileSync(path.join(rssPath, page), rss)
+function removeWithdrawnTagFeeds(directory, activeTags) {
+  mkdirSync(directory, { recursive: true })
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isDirectory() || activeTags.has(entry.name)) continue
+    try {
+      unlinkSync(path.join(directory, entry.name, 'feed.xml'))
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
     }
   }
 }
 
-const rss = async () => {
-  const locales = ['en', 'fr']
-  for (const locale of locales) {
-    await generateRSS(siteMetadata, allBlogs, locale)
+function generateRSS(config, posts, locale) {
+  const published = sortPosts(posts.filter((post) => post.language === locale && !post.draft))
+  const directory = directoryPrefix(locale)
+  const feed = generateRss(config, published, locale)
+  writeFeed(directory, feed)
+  if (locale === defaultLocale) writeFeed(path.join('public', locale), feed)
+
+  const tagPosts = new Map()
+  for (const post of published) {
+    const tags = new Set((post.tags ?? []).map((tag) => slug(tag)).filter(Boolean))
+    for (const tag of tags) {
+      if (!tagPosts.has(tag)) tagPosts.set(tag, [])
+      tagPosts.get(tag).push(post)
+    }
+  }
+
+  const tagDirectory = path.join(directory, 'tags')
+  removeWithdrawnTagFeeds(tagDirectory, tagPosts)
+  for (const [tag, entries] of tagPosts) {
+    writeFeed(
+      path.join(tagDirectory, tag),
+      generateRss(config, entries, locale, `tags/${tag}/feed.xml`)
+    )
+  }
+}
+
+export default function rss(posts = allBlogs) {
+  for (const locale of [defaultLocale, secondLng]) {
+    generateRSS(siteMetadata, posts, locale)
   }
   console.log('RSS feeds generated...')
 }
-
-export default rss

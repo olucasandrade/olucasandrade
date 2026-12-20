@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { formatDate } from 'pliny/utils/formatDate'
@@ -221,7 +222,7 @@ export default function InfiniteBlogList({ posts, locale, title }: InfiniteBlogL
                   <div className="space-y-2">
                     <h2 className="text-xl font-bold leading-8 tracking-tight">
                       <Link
-                        href={`/${locale}/blog/${slug}`}
+                        href={publicPath(locale, `/blog/${slug}`)}
                         className="transition-colors group-hover:text-primary-600 dark:text-gray-100 dark:group-hover:text-primary-400"
                       >
                         {title}
@@ -245,7 +246,7 @@ export default function InfiniteBlogList({ posts, locale, title }: InfiniteBlogL
                     </time>
                   </div>
                   <Link
-                    href={`/${locale}/blog/${slug}`}
+                    href={publicPath(locale, `/blog/${slug}`)}
                     className="text-sm font-medium text-primary-500 transition-colors hover:text-primary-600 dark:hover:text-primary-400"
                   >
                     {t('more')} &rarr;

@@ -1,5 +1,6 @@
 'use client'
 
+import { publicPath } from '@/lib/public-url'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
@@ -95,13 +96,13 @@ export default function HeroSection() {
 
         <motion.div variants={fadeUp} transition={defaultTransition} className="mt-6 flex gap-4">
           <Link
-            href={`/${locale}/blog`}
+            href={publicPath(locale, '/blog')}
             className="rounded-lg bg-primary-500 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-600"
           >
             {t('readBlog')}
           </Link>
           <Link
-            href={`/${locale}/projects`}
+            href={publicPath(locale, '/projects')}
             className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:border-primary-500 hover:text-primary-500 dark:border-gray-600 dark:text-gray-300 dark:hover:border-primary-500 dark:hover:text-primary-500"
           >
             {t('viewProjects')}
