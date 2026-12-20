@@ -1,282 +1,282 @@
 {
   "en-home": {
-    "path": "/share/en-home.b1160c86d1b5.png",
+    "path": "/share/en-home.a685927b1ac7.png",
     "alt": "Lucas Andrade · Full-stack engineer"
   },
   "pt-home": {
-    "path": "/share/pt-home.2d6f29b2683b.png",
+    "path": "/share/pt-home.da4a6bd88b7f.png",
     "alt": "Lucas Andrade · Engenheiro full stack"
   },
   "en-blog": {
-    "path": "/share/en-blog.0236f97f7ac2.png",
+    "path": "/share/en-blog.36b3d50e0152.png",
     "alt": "Engineering blog · Engineering portfolio"
   },
   "pt-blog": {
-    "path": "/share/pt-blog.66a8cb227edc.png",
+    "path": "/share/pt-blog.544ed7d71267.png",
     "alt": "Artigos · Portfólio de engenharia"
   },
   "en-projects": {
-    "path": "/share/en-projects.af1845296926.png",
+    "path": "/share/en-projects.38a814045f37.png",
     "alt": "Open-source projects · Engineering portfolio"
   },
   "pt-projects": {
-    "path": "/share/pt-projects.2d13df59840a.png",
+    "path": "/share/pt-projects.3e7729f7a4a5.png",
     "alt": "Projetos · Portfólio de engenharia"
   },
   "en-videos": {
-    "path": "/share/en-videos.2e70f4f88bee.png",
+    "path": "/share/en-videos.b2ce18c561b9.png",
     "alt": "Engineering videos · Engineering portfolio"
   },
   "pt-videos": {
-    "path": "/share/pt-videos.6695e288e204.png",
+    "path": "/share/pt-videos.b8231e5a3953.png",
     "alt": "Vídeos · Portfólio de engenharia"
   },
   "en-experience": {
-    "path": "/share/en-experience.4f247db9756e.png",
+    "path": "/share/en-experience.f0f12bae36f9.png",
     "alt": "Engineering experience · Engineering portfolio"
   },
   "pt-experience": {
-    "path": "/share/pt-experience.2a19568d83fc.png",
+    "path": "/share/pt-experience.80c866ec5686.png",
     "alt": "Experiência profissional · Portfólio de engenharia"
   },
   "en-terminal": {
-    "path": "/share/en-terminal.5e2900557397.png",
+    "path": "/share/en-terminal.7b96d6c0c5d4.png",
     "alt": "Interactive terminal · Engineering portfolio"
   },
   "pt-terminal": {
-    "path": "/share/pt-terminal.8b5a891c295f.png",
+    "path": "/share/pt-terminal.85fd084aa02d.png",
     "alt": "Terminal interativo · Portfólio de engenharia"
   },
   "en-blog-10-best-aws-services-2023": {
-    "path": "/share/en-blog-10-best-aws-services-2023.c67cc8ca6f40.png",
+    "path": "/share/en-blog-10-best-aws-services-2023.88ba8f74c51a.png",
     "alt": "10 of the Best AWS Services in 2023 · Engineering article"
   },
   "en-blog-10-most-popular-linux-distributions-2020": {
-    "path": "/share/en-blog-10-most-popular-linux-distributions-2020.7d56cac386e5.png",
+    "path": "/share/en-blog-10-most-popular-linux-distributions-2020.87363ca63aa3.png",
     "alt": "The 10 Most Popular Linux Distributions in 2020 · Engineering article"
   },
   "en-blog-12-javascript-best-practices-tips": {
-    "path": "/share/en-blog-12-javascript-best-practices-tips.594007ba1a4b.png",
+    "path": "/share/en-blog-12-javascript-best-practices-tips.d076ab4a6070.png",
     "alt": "12 JavaScript Best Practices Tips · Engineering article"
   },
   "en-blog-14-excellent-github-repositories-career": {
-    "path": "/share/en-blog-14-excellent-github-repositories-career.2c0651b2e7d9.png",
+    "path": "/share/en-blog-14-excellent-github-repositories-career.6db7eed0508d.png",
     "alt": "14 Excellent GitHub Repositories to Help Your Career · Engineering article"
   },
   "en-blog-building-telegram-bot-python-7-steps": {
-    "path": "/share/en-blog-building-telegram-bot-python-7-steps.bc91157579ba.png",
+    "path": "/share/en-blog-building-telegram-bot-python-7-steps.cf72442034c8.png",
     "alt": "Building a Telegram Bot with Python in 7 Steps · Engineering article"
   },
   "en-blog-cdns-how-internet-delivers-content": {
-    "path": "/share/en-blog-cdns-how-internet-delivers-content.0a5413000ef7.png",
+    "path": "/share/en-blog-cdns-how-internet-delivers-content.1136e74f7daf.png",
     "alt": "CDNs: How the Internet Delivers Content in Milliseconds · Engineering article"
   },
   "en-blog-chaos-engineering": {
-    "path": "/share/en-blog-chaos-engineering.547024a38b99.png",
+    "path": "/share/en-blog-chaos-engineering.28b10cb57ad3.png",
     "alt": "Chaos engineering · Engineering article"
   },
   "en-blog-git-github-understanding-version-control": {
-    "path": "/share/en-blog-git-github-understanding-version-control.4d2f588fc4b4.png",
+    "path": "/share/en-blog-git-github-understanding-version-control.c55bd932043b.png",
     "alt": "Git and Github: Understanding How Version Control Works · Engineering article"
   },
   "en-blog-graphql-vs-rest-when-to-use-each": {
-    "path": "/share/en-blog-graphql-vs-rest-when-to-use-each.03a00c502bd2.png",
+    "path": "/share/en-blog-graphql-vs-rest-when-to-use-each.effe9b6e6245.png",
     "alt": "GraphQL vs REST: Why and when to use each? · Engineering article"
   },
   "en-blog-how-amazon-s3-revolutionizes-data-storage": {
-    "path": "/share/en-blog-how-amazon-s3-revolutionizes-data-storage.7607deaf88bd.png",
+    "path": "/share/en-blog-how-amazon-s3-revolutionizes-data-storage.e84492c68dc9.png",
     "alt": "How Amazon S3 Revolutionizes Data Storage · Engineering article"
   },
   "en-blog-latency-throughput-bottlenecks-distributed-systems": {
-    "path": "/share/en-blog-latency-throughput-bottlenecks-distributed-systems.8be00f883796.png",
+    "path": "/share/en-blog-latency-throughput-bottlenecks-distributed-systems.5f6177cc19ea.png",
     "alt": "Latency, throughput and bottlenecks · Engineering article"
   },
   "en-blog-reacting-to-database-changes-in-real-time": {
-    "path": "/share/en-blog-reacting-to-database-changes-in-real-time.53581bd61808.png",
+    "path": "/share/en-blog-reacting-to-database-changes-in-real-time.22827d6254c1.png",
     "alt": "React to database changes in real time · Engineering article"
   },
   "en-blog-supercharging-code-with-python-decorators": {
-    "path": "/share/en-blog-supercharging-code-with-python-decorators.138ee4226e9b.png",
+    "path": "/share/en-blog-supercharging-code-with-python-decorators.2da416b2fabe.png",
     "alt": "Supercharging Your Code with Python Decorators · Engineering article"
   },
   "en-blog-system-design-why-it-matters": {
-    "path": "/share/en-blog-system-design-why-it-matters.8639db65f1fe.png",
+    "path": "/share/en-blog-system-design-why-it-matters.643d03ec170c.png",
     "alt": "System Design: why it matters · Engineering article"
   },
   "en-blog-writing-publishing-first-go-package": {
-    "path": "/share/en-blog-writing-publishing-first-go-package.bbf1462c9cb3.png",
+    "path": "/share/en-blog-writing-publishing-first-go-package.1ce2eadc78df.png",
     "alt": "Writing and \"Publishing\" Your First Go Package · Engineering article"
   },
   "en-blog-writing-publishing-first-python-package": {
-    "path": "/share/en-blog-writing-publishing-first-python-package.f5ae17323793.png",
+    "path": "/share/en-blog-writing-publishing-first-python-package.35e7dc67a7c1.png",
     "alt": "Writing and Publishing Your First Python Package · Engineering article"
   },
   "en-blog-you-just-need-postgres": {
-    "path": "/share/en-blog-you-just-need-postgres.df7e4c137ee4.png",
+    "path": "/share/en-blog-you-just-need-postgres.7ef3b2bcde7c.png",
     "alt": "When is PostgreSQL enough for a job queue? · Engineering article"
   },
   "en-blog-your-cloud-our-brains": {
-    "path": "/share/en-blog-your-cloud-our-brains.9b3696dbc0a2.png",
+    "path": "/share/en-blog-your-cloud-our-brains.071c241454d3.png",
     "alt": "Your cloud, our brains · Engineering article"
   },
   "pt-blog-10-distribuicoes-linux-mais-populares-2020": {
-    "path": "/share/pt-blog-10-distribuicoes-linux-mais-populares-2020.51ad99bcd827.png",
+    "path": "/share/pt-blog-10-distribuicoes-linux-mais-populares-2020.f354e884334d.png",
     "alt": "As 10 distribuições Linux mais populares de 2020 · Artigo de engenharia"
   },
   "pt-blog-10-melhores-servicos-aws-2023": {
-    "path": "/share/pt-blog-10-melhores-servicos-aws-2023.da9f19836dda.png",
+    "path": "/share/pt-blog-10-melhores-servicos-aws-2023.e436d8b40a2a.png",
     "alt": "10 dos melhores serviços da AWS em 2023 · Artigo de engenharia"
   },
   "pt-blog-12-dicas-boas-praticas-javascript": {
-    "path": "/share/pt-blog-12-dicas-boas-praticas-javascript.c4858f1ab1c4.png",
+    "path": "/share/pt-blog-12-dicas-boas-praticas-javascript.d991c5f9e6b8.png",
     "alt": "12 dicas de boas práticas em Javascript · Artigo de engenharia"
   },
   "pt-blog-14-repositorios-github-excelentes-carreira": {
-    "path": "/share/pt-blog-14-repositorios-github-excelentes-carreira.533e76f0956b.png",
+    "path": "/share/pt-blog-14-repositorios-github-excelentes-carreira.4aa9c2333fc3.png",
     "alt": "14 repositórios excelentes do Github para ajudar na sua carreira · Artigo de engenharia"
   },
   "pt-blog-cdns-como-internet-entrega-conteudo": {
-    "path": "/share/pt-blog-cdns-como-internet-entrega-conteudo.18c0f8b540ff.png",
+    "path": "/share/pt-blog-cdns-como-internet-entrega-conteudo.908508cc8aa2.png",
     "alt": "CDNs: Como a Internet Entrega Conteúdo em Milissegundos · Artigo de engenharia"
   },
   "pt-blog-chaos-engineering": {
-    "path": "/share/pt-blog-chaos-engineering.3eabe3d2d7ee.png",
+    "path": "/share/pt-blog-chaos-engineering.2049a5ca20c7.png",
     "alt": "Engenharia do caos · Artigo de engenharia"
   },
   "pt-blog-como-amazon-s3-revoluciona-armazenamento-dados": {
-    "path": "/share/pt-blog-como-amazon-s3-revoluciona-armazenamento-dados.5f05f443281e.png",
+    "path": "/share/pt-blog-como-amazon-s3-revoluciona-armazenamento-dados.e8f6e845b628.png",
     "alt": "Como o Amazon S3 revoluciona o armazenamento de dados · Artigo de engenharia"
   },
   "pt-blog-construindo-bot-telegram-python-7-passos": {
-    "path": "/share/pt-blog-construindo-bot-telegram-python-7-passos.d50b4a6c59b9.png",
+    "path": "/share/pt-blog-construindo-bot-telegram-python-7-passos.0dafeacdbcbe.png",
     "alt": "Construindo um Bot de Telegram com Python em 7 passos · Artigo de engenharia"
   },
   "pt-blog-escrevendo-publicando-primeiro-pacote-go": {
-    "path": "/share/pt-blog-escrevendo-publicando-primeiro-pacote-go.0d99c75c87c1.png",
+    "path": "/share/pt-blog-escrevendo-publicando-primeiro-pacote-go.eb55cd581403.png",
     "alt": "Escrevendo e \"publicando\" seu primeiro pacote em Go · Artigo de engenharia"
   },
   "pt-blog-escrevendo-publicando-primeiro-pacote-python": {
-    "path": "/share/pt-blog-escrevendo-publicando-primeiro-pacote-python.cec723e36688.png",
+    "path": "/share/pt-blog-escrevendo-publicando-primeiro-pacote-python.69e39b5412a5.png",
     "alt": "Escrevendo e publicando seu primeiro pacote em Python · Artigo de engenharia"
   },
   "pt-blog-git-github-entendendo-controle-versao": {
-    "path": "/share/pt-blog-git-github-entendendo-controle-versao.7a815b1ab4c8.png",
+    "path": "/share/pt-blog-git-github-entendendo-controle-versao.0d5ad72b9498.png",
     "alt": "Git e Github: Entendendo como funciona o controle de versão · Artigo de engenharia"
   },
   "pt-blog-graphql-vs-rest-quando-utilizar": {
-    "path": "/share/pt-blog-graphql-vs-rest-quando-utilizar.abb1d135dfa8.png",
+    "path": "/share/pt-blog-graphql-vs-rest-quando-utilizar.57367ed42f63.png",
     "alt": "GraphQL vs REST: Por que e quando utilizar cada um? · Artigo de engenharia"
   },
   "pt-blog-latencia-throughput-gargalos-sistemas-distribuidos": {
-    "path": "/share/pt-blog-latencia-throughput-gargalos-sistemas-distribuidos.46414d0c3728.png",
+    "path": "/share/pt-blog-latencia-throughput-gargalos-sistemas-distribuidos.68ec7b02e921.png",
     "alt": "Latência, throughput e gargalos · Artigo de engenharia"
   },
   "pt-blog-potencializando-codigo-com-decorators-python": {
-    "path": "/share/pt-blog-potencializando-codigo-com-decorators-python.6124f6daae30.png",
+    "path": "/share/pt-blog-potencializando-codigo-com-decorators-python.08f6518457f7.png",
     "alt": "Potencializando seu código com decorators em Python · Artigo de engenharia"
   },
   "pt-blog-reagindo-em-real-time-a-atualizacoes-no-banco-de-dados": {
-    "path": "/share/pt-blog-reagindo-em-real-time-a-atualizacoes-no-banco-de-dados.e857e2e7cc7e.png",
+    "path": "/share/pt-blog-reagindo-em-real-time-a-atualizacoes-no-banco-de-dados.231f6f751ca0.png",
     "alt": "Reaja a mudanças no banco em tempo real · Artigo de engenharia"
   },
   "pt-blog-system-design-importancia": {
-    "path": "/share/pt-blog-system-design-importancia.022c44964c17.png",
+    "path": "/share/pt-blog-system-design-importancia.f6cf08f445d8.png",
     "alt": "System Design: por que você precisa entender sobre · Artigo de engenharia"
   },
   "pt-blog-voce-so-precisa-de-postgres": {
-    "path": "/share/pt-blog-voce-so-precisa-de-postgres.0d804f325764.png",
+    "path": "/share/pt-blog-voce-so-precisa-de-postgres.6b3d9fb60d57.png",
     "alt": "Quando o PostgreSQL basta para uma fila de tarefas? · Artigo de engenharia"
   },
   "pt-blog-your-cloud-our-brains": {
-    "path": "/share/pt-blog-your-cloud-our-brains.846cb908703e.png",
+    "path": "/share/pt-blog-your-cloud-our-brains.66b53c67ee5c.png",
     "alt": "Sua nuvem, nossa expertise · Artigo de engenharia"
   },
   "en-about-lucas-andrade": {
-    "path": "/share/en-about-lucas-andrade.21fb9f5372cd.png",
+    "path": "/share/en-about-lucas-andrade.fe8fe78e8b79.png",
     "alt": "Lucas Andrade · About the author and his projects"
   },
   "pt-about-lucas-andrade": {
-    "path": "/share/pt-about-lucas-andrade.f7e2bfcca088.png",
+    "path": "/share/pt-about-lucas-andrade.26227ea1eea9.png",
     "alt": "Lucas Andrade · Sobre o autor e seus projetos"
   },
   "en-projects-bomdemorar": {
-    "path": "/share/en-projects-bomdemorar.7904f7173114.png",
+    "path": "/share/en-projects-bomdemorar.2df3b1c63fb5.png",
     "alt": "BomDeMorar · Neighborhood reviews"
   },
   "en-projects-homebrew-automaintainer": {
-    "path": "/share/en-projects-homebrew-automaintainer.abfd271f0c94.png",
+    "path": "/share/en-projects-homebrew-automaintainer.75fbe1298072.png",
     "alt": "Homebrew AutoMaintainer · Automate Homebrew updates"
   },
   "en-projects-kaptanto": {
-    "path": "/share/en-projects-kaptanto.367f5f56adfd.png",
+    "path": "/share/en-projects-kaptanto.39d856fdb4e8.png",
     "alt": "Kaptanto · Stream database changes"
   },
   "en-projects-pds": {
-    "path": "/share/en-projects-pds.7d46c6dbe2a5.png",
+    "path": "/share/en-projects-pds.155e1c85a7b5.png",
     "alt": "Percona Database Service (PDS) · Managed databases"
   },
   "en-projects-rsight": {
-    "path": "/share/en-projects-rsight.89ad87fe6a60.png",
+    "path": "/share/en-projects-rsight.464368503a11.png",
     "alt": "rsight · Multi-agent code reviews"
   },
   "en-projects-sdpd": {
-    "path": "/share/en-projects-sdpd.8e79691c5379.png",
+    "path": "/share/en-projects-sdpd.a93a15333979.png",
     "alt": "SDPD · Investigate system outages"
   },
   "en-projects-trevo": {
-    "path": "/share/en-projects-trevo.0675d218e5dc.png",
+    "path": "/share/en-projects-trevo.15d093484724.png",
     "alt": "Trevo · CORS proxy and API testing"
   },
   "en-projects-url-analyzer": {
-    "path": "/share/en-projects-url-analyzer.8f153bc46a4c.png",
+    "path": "/share/en-projects-url-analyzer.8ceab165e4bb.png",
     "alt": "URL Analyzer (Go Package) · URL inspection in Go"
   },
   "en-projects-vulto": {
-    "path": "/share/en-projects-vulto.1fb4f8817197.png",
+    "path": "/share/en-projects-vulto.69ca2687ea83.png",
     "alt": "Vulto · Terminal for macOS"
   },
   "en-projects-you-just-need-postgres": {
-    "path": "/share/en-projects-you-just-need-postgres.99b9fe070b93.png",
+    "path": "/share/en-projects-you-just-need-postgres.21b79f6bab89.png",
     "alt": "You Just Need Postgres · Queues, caching and search"
   },
   "pt-projects-bomdemorar": {
-    "path": "/share/pt-projects-bomdemorar.42c58d60c462.png",
+    "path": "/share/pt-projects-bomdemorar.ed071825c1c2.png",
     "alt": "BomDeMorar · Avaliações de bairros"
   },
   "pt-projects-homebrew-automaintainer": {
-    "path": "/share/pt-projects-homebrew-automaintainer.c20f07e99c7f.png",
+    "path": "/share/pt-projects-homebrew-automaintainer.2345d6825f1f.png",
     "alt": "Homebrew AutoMaintainer · Automatize atualizações do Homebrew"
   },
   "pt-projects-kaptanto": {
-    "path": "/share/pt-projects-kaptanto.8718d4b00b7b.png",
+    "path": "/share/pt-projects-kaptanto.68c18b41c58d.png",
     "alt": "Kaptanto · Transmita alterações do banco de dados"
   },
   "pt-projects-pds": {
-    "path": "/share/pt-projects-pds.bd91db629496.png",
+    "path": "/share/pt-projects-pds.9ddc84dade02.png",
     "alt": "Percona Database Service (PDS) · Bancos de dados gerenciados"
   },
   "pt-projects-rsight": {
-    "path": "/share/pt-projects-rsight.cd0f99110f8c.png",
+    "path": "/share/pt-projects-rsight.9b1d9315fb9c.png",
     "alt": "rsight · Revisão de código com múltiplos agentes"
   },
   "pt-projects-sdpd": {
-    "path": "/share/pt-projects-sdpd.a4d848f283bb.png",
+    "path": "/share/pt-projects-sdpd.34338e4ae572.png",
     "alt": "SDPD · Investigue falhas em sistemas"
   },
   "pt-projects-trevo": {
-    "path": "/share/pt-projects-trevo.d5a08dea0998.png",
+    "path": "/share/pt-projects-trevo.4c22a6f994ed.png",
     "alt": "Trevo · Proxy CORS e testes de API"
   },
   "pt-projects-url-analyzer": {
-    "path": "/share/pt-projects-url-analyzer.377c90e18bc9.png",
+    "path": "/share/pt-projects-url-analyzer.9bc15b4a2cb8.png",
     "alt": "URL Analyzer (Pacote Go) · Inspeção de URLs em Go"
   },
   "pt-projects-vulto": {
-    "path": "/share/pt-projects-vulto.ca74bac8348f.png",
+    "path": "/share/pt-projects-vulto.7998ab5fea2a.png",
     "alt": "Vulto · Terminal para macOS"
   },
   "pt-projects-you-just-need-postgres": {
-    "path": "/share/pt-projects-you-just-need-postgres.23836f096299.png",
+    "path": "/share/pt-projects-you-just-need-postgres.3a8e5884e62c.png",
     "alt": "Você Só Precisa de Postgres · Filas, cache e busca"
   }
 }
