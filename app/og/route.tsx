@@ -5,7 +5,8 @@ export const runtime = 'edge'
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
-  const title = searchParams.get('title') ?? 'Lucas Andrade'
+  const title = (searchParams.get('title')?.trim() || 'Lucas Andrade').slice(0, 120)
+  const label = searchParams.get('locale') === 'pt' ? 'Engenharia' : 'Engineering'
 
   return new ImageResponse(
     (
@@ -16,7 +17,8 @@ export async function GET(request: NextRequest) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0a0a0a',
+          backgroundColor: '#091611',
+          border: '24px solid #173528',
           padding: '80px',
           fontFamily: 'sans-serif',
         }}
@@ -29,14 +31,14 @@ export async function GET(request: NextRequest) {
             color: '#ffffff',
           }}
         >
-          Lucas Andrade
+          Lucas Andrade · {label}
         </div>
         <div
           style={{
             display: 'flex',
-            fontSize: 64,
+            fontSize: title.length > 72 ? 52 : 72,
             fontWeight: 700,
-            color: '#16a34a',
+            color: '#85e5a5',
             lineHeight: 1.2,
             maxWidth: '90%',
           }}

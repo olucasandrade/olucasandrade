@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import 'css/tailwind.css'
 import 'pliny/search/algolia.css'
 
@@ -59,7 +60,7 @@ export async function generateMetadata({
       // Same as canonical: "./" tracks /en/..., so indexed pages set an absolute url.
       url: './',
       siteName: maintitle[locale],
-      images: [siteMetadata.socialBanner],
+      images: [shareImage(locale, '/', maintitle[locale])],
       locale: locale,
       type: 'website',
     },
@@ -95,7 +96,7 @@ export async function generateMetadata({
       site: siteMetadata.siteUrl,
       creator: siteMetadata.author,
       card: 'summary_large_image',
-      images: [siteMetadata.socialBanner],
+      images: [shareImage(locale, '/', maintitle[locale])],
     },
   }
 }

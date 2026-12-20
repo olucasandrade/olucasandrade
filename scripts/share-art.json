@@ -1,0 +1,392 @@
+{
+  "name": "LUCAS ANDRADE",
+  "domain": "olucasandrade.com",
+  "colors": [
+    "#091611",
+    "#173528",
+    "#85e5a5",
+    "#f1faf3"
+  ],
+  "manifest": "lib/share-cards.json",
+  "public": "public",
+  "cards": {
+    "en-home": {
+      "title": "Lucas Andrade",
+      "detail": "Full-stack engineer",
+      "mark": "LA",
+      "art": "public/static/images/twitter-card.png",
+      "label": "PORTFOLIO"
+    },
+    "pt-home": {
+      "title": "Lucas Andrade",
+      "detail": "Engenheiro full stack",
+      "mark": "LA",
+      "art": "public/static/images/twitter-card.png",
+      "label": "PORTFÓLIO"
+    },
+    "en-blog": {
+      "title": "Engineering blog",
+      "detail": "Engineering portfolio",
+      "mark": "document"
+    },
+    "pt-blog": {
+      "title": "Artigos",
+      "detail": "Portfólio de engenharia",
+      "mark": "document"
+    },
+    "en-projects": {
+      "title": "Open-source projects",
+      "detail": "Engineering portfolio",
+      "mark": "network"
+    },
+    "pt-projects": {
+      "title": "Projetos",
+      "detail": "Portfólio de engenharia",
+      "mark": "network"
+    },
+    "en-videos": {
+      "title": "Engineering videos",
+      "detail": "Engineering portfolio",
+      "mark": "▶"
+    },
+    "pt-videos": {
+      "title": "Vídeos",
+      "detail": "Portfólio de engenharia",
+      "mark": "▶"
+    },
+    "en-experience": {
+      "title": "Engineering experience",
+      "detail": "Engineering portfolio",
+      "mark": "checklist"
+    },
+    "pt-experience": {
+      "title": "Experiência profissional",
+      "detail": "Portfólio de engenharia",
+      "mark": "checklist"
+    },
+    "en-terminal": {
+      "title": "Interactive terminal",
+      "detail": "Engineering portfolio",
+      "mark": "terminal"
+    },
+    "pt-terminal": {
+      "title": "Terminal interativo",
+      "detail": "Portfólio de engenharia",
+      "mark": "terminal"
+    },
+    "en-blog-10-best-aws-services-2023": {
+      "title": "10 of the Best AWS Services in 2023",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-10-most-popular-linux-distributions-2020": {
+      "title": "The 10 Most Popular Linux Distributions in 2020",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-12-javascript-best-practices-tips": {
+      "title": "12 JavaScript Best Practices Tips",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-14-excellent-github-repositories-career": {
+      "title": "14 Excellent GitHub Repositories to Help Your Career",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-building-telegram-bot-python-7-steps": {
+      "title": "Building a Telegram Bot with Python in 7 Steps",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-cdns-how-internet-delivers-content": {
+      "title": "CDNs: How the Internet Delivers Content in Milliseconds",
+      "detail": "Engineering article",
+      "mark": "network"
+    },
+    "en-blog-chaos-engineering": {
+      "title": "Chaos engineering",
+      "detail": "Engineering article",
+      "mark": "network"
+    },
+    "en-blog-git-github-understanding-version-control": {
+      "title": "Git and Github: Understanding How Version Control Works",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-graphql-vs-rest-when-to-use-each": {
+      "title": "GraphQL vs REST: Why and when to use each?",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-how-amazon-s3-revolutionizes-data-storage": {
+      "title": "How Amazon S3 Revolutionizes Data Storage",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-latency-throughput-bottlenecks-distributed-systems": {
+      "title": "Latency, throughput and bottlenecks",
+      "detail": "Engineering article",
+      "mark": "network"
+    },
+    "en-blog-reacting-to-database-changes-in-real-time": {
+      "title": "React to database changes in real time",
+      "detail": "Engineering article",
+      "mark": "flow"
+    },
+    "en-blog-supercharging-code-with-python-decorators": {
+      "title": "Supercharging Your Code with Python Decorators",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-system-design-why-it-matters": {
+      "title": "System Design: why it matters",
+      "detail": "Engineering article",
+      "mark": "network",
+      "art": "public/static/images/system_design.webp"
+    },
+    "en-blog-writing-publishing-first-go-package": {
+      "title": "Writing and \"Publishing\" Your First Go Package",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-writing-publishing-first-python-package": {
+      "title": "Writing and Publishing Your First Python Package",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-you-just-need-postgres": {
+      "title": "When is PostgreSQL enough for a job queue?",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "en-blog-your-cloud-our-brains": {
+      "title": "Your cloud, our brains",
+      "detail": "Engineering article",
+      "mark": "terminal"
+    },
+    "pt-blog-10-distribuicoes-linux-mais-populares-2020": {
+      "title": "As 10 distribuições Linux mais populares de 2020",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-10-melhores-servicos-aws-2023": {
+      "title": "10 dos melhores serviços da AWS em 2023",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-12-dicas-boas-praticas-javascript": {
+      "title": "12 dicas de boas práticas em Javascript",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-14-repositorios-github-excelentes-carreira": {
+      "title": "14 repositórios excelentes do Github para ajudar na sua carreira",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-cdns-como-internet-entrega-conteudo": {
+      "title": "CDNs: Como a Internet Entrega Conteúdo em Milissegundos",
+      "detail": "Artigo de engenharia",
+      "mark": "network"
+    },
+    "pt-blog-chaos-engineering": {
+      "title": "Engenharia do caos",
+      "detail": "Artigo de engenharia",
+      "mark": "network"
+    },
+    "pt-blog-como-amazon-s3-revoluciona-armazenamento-dados": {
+      "title": "Como o Amazon S3 revoluciona o armazenamento de dados",
+      "detail": "Artigo de engenharia",
+      "mark": "network"
+    },
+    "pt-blog-construindo-bot-telegram-python-7-passos": {
+      "title": "Construindo um Bot de Telegram com Python em 7 passos",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-escrevendo-publicando-primeiro-pacote-go": {
+      "title": "Escrevendo e \"publicando\" seu primeiro pacote em Go",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-escrevendo-publicando-primeiro-pacote-python": {
+      "title": "Escrevendo e publicando seu primeiro pacote em Python",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-git-github-entendendo-controle-versao": {
+      "title": "Git e Github: Entendendo como funciona o controle de versão",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-graphql-vs-rest-quando-utilizar": {
+      "title": "GraphQL vs REST: Por que e quando utilizar cada um?",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-latencia-throughput-gargalos-sistemas-distribuidos": {
+      "title": "Latência, throughput e gargalos",
+      "detail": "Artigo de engenharia",
+      "mark": "network"
+    },
+    "pt-blog-potencializando-codigo-com-decorators-python": {
+      "title": "Potencializando seu código com decorators em Python",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-reagindo-em-real-time-a-atualizacoes-no-banco-de-dados": {
+      "title": "Reaja a mudanças no banco em tempo real",
+      "detail": "Artigo de engenharia",
+      "mark": "flow"
+    },
+    "pt-blog-system-design-importancia": {
+      "title": "System Design: por que você precisa entender sobre",
+      "detail": "Artigo de engenharia",
+      "mark": "network",
+      "art": "public/static/images/system_design.webp"
+    },
+    "pt-blog-voce-so-precisa-de-postgres": {
+      "title": "Quando o PostgreSQL basta para uma fila de tarefas?",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "pt-blog-your-cloud-our-brains": {
+      "title": "Sua nuvem, nossa expertise",
+      "detail": "Artigo de engenharia",
+      "mark": "terminal"
+    },
+    "en-about-lucas-andrade": {
+      "title": "Lucas Andrade",
+      "detail": "About the author and his projects",
+      "mark": "LA",
+      "art": "public/static/images/twitter-card.png",
+      "label": "PORTFOLIO"
+    },
+    "pt-about-lucas-andrade": {
+      "title": "Lucas Andrade",
+      "detail": "Sobre o autor e seus projetos",
+      "mark": "LA",
+      "art": "public/static/images/twitter-card.png",
+      "label": "PORTFÓLIO"
+    },
+    "en-projects-bomdemorar": {
+      "title": "BomDeMorar",
+      "detail": "Neighborhood reviews",
+      "mark": "network",
+      "art": "public/static/images/bomdemorar_logo.webp"
+    },
+    "en-projects-homebrew-automaintainer": {
+      "title": "Homebrew AutoMaintainer",
+      "detail": "Automate Homebrew updates",
+      "mark": "network",
+      "art": "public/static/images/automaintainer_logo.png"
+    },
+    "en-projects-kaptanto": {
+      "title": "Kaptanto",
+      "detail": "Stream database changes",
+      "mark": "network",
+      "art": "public/static/images/kaptanto_logo.png"
+    },
+    "en-projects-pds": {
+      "title": "Percona Database Service (PDS)",
+      "detail": "Managed databases",
+      "mark": "network"
+    },
+    "en-projects-rsight": {
+      "title": "rsight",
+      "detail": "Multi-agent code reviews",
+      "mark": "network",
+      "art": "public/static/images/rsight_logo.png"
+    },
+    "en-projects-sdpd": {
+      "title": "SDPD",
+      "detail": "Investigate system outages",
+      "mark": "network",
+      "art": "public/static/images/sdpd_logo.png"
+    },
+    "en-projects-trevo": {
+      "title": "Trevo",
+      "detail": "CORS proxy and API testing",
+      "mark": "network",
+      "art": "public/static/images/trevo_logo.png"
+    },
+    "en-projects-url-analyzer": {
+      "title": "URL Analyzer (Go Package)",
+      "detail": "URL inspection in Go",
+      "mark": "network",
+      "art": "public/static/images/url_analyzer_logo.png"
+    },
+    "en-projects-vulto": {
+      "title": "Vulto",
+      "detail": "Terminal for macOS",
+      "mark": "network",
+      "art": "public/static/images/vulto_logo.png"
+    },
+    "en-projects-you-just-need-postgres": {
+      "title": "You Just Need Postgres",
+      "detail": "Queues, caching and search",
+      "mark": "network",
+      "art": "public/static/images/youjustneedpostgres_logo.png"
+    },
+    "pt-projects-bomdemorar": {
+      "title": "BomDeMorar",
+      "detail": "Avaliações de bairros",
+      "mark": "network",
+      "art": "public/static/images/bomdemorar_logo.webp"
+    },
+    "pt-projects-homebrew-automaintainer": {
+      "title": "Homebrew AutoMaintainer",
+      "detail": "Automatize atualizações do Homebrew",
+      "mark": "network",
+      "art": "public/static/images/automaintainer_logo.png"
+    },
+    "pt-projects-kaptanto": {
+      "title": "Kaptanto",
+      "detail": "Transmita alterações do banco de dados",
+      "mark": "network",
+      "art": "public/static/images/kaptanto_logo.png"
+    },
+    "pt-projects-pds": {
+      "title": "Percona Database Service (PDS)",
+      "detail": "Bancos de dados gerenciados",
+      "mark": "network"
+    },
+    "pt-projects-rsight": {
+      "title": "rsight",
+      "detail": "Revisão de código com múltiplos agentes",
+      "mark": "network",
+      "art": "public/static/images/rsight_logo.png"
+    },
+    "pt-projects-sdpd": {
+      "title": "SDPD",
+      "detail": "Investigue falhas em sistemas",
+      "mark": "network",
+      "art": "public/static/images/sdpd_logo.png"
+    },
+    "pt-projects-trevo": {
+      "title": "Trevo",
+      "detail": "Proxy CORS e testes de API",
+      "mark": "network",
+      "art": "public/static/images/trevo_logo.png"
+    },
+    "pt-projects-url-analyzer": {
+      "title": "URL Analyzer (Pacote Go)",
+      "detail": "Inspeção de URLs em Go",
+      "mark": "network",
+      "art": "public/static/images/url_analyzer_logo.png"
+    },
+    "pt-projects-vulto": {
+      "title": "Vulto",
+      "detail": "Terminal para macOS",
+      "mark": "network",
+      "art": "public/static/images/vulto_logo.png"
+    },
+    "pt-projects-you-just-need-postgres": {
+      "title": "Você Só Precisa de Postgres",
+      "detail": "Filas, cache e busca",
+      "mark": "network",
+      "art": "public/static/images/youjustneedpostgres_logo.png"
+    }
+  }
+}
