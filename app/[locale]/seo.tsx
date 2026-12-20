@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle, maindescription } from '@/data/localeMetadata'
@@ -8,7 +9,6 @@ import { LocaleTypes } from './i18n/settings'
 interface PageSEOProps {
   title: string
   description?: string
-  image?: string
   /** Public path without a locale prefix, e.g. `/projects/pds`. */
   path: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -44,7 +44,7 @@ export function canonicalMetadata(locale: LocaleTypes, path = ''): Metadata {
       description: maindescription[locale],
       url,
       siteName: maintitle[locale],
-      images: [siteMetadata.socialBanner],
+      images: [shareImage(locale, path, maintitle[locale])],
       locale: locale,
       type: 'website',
     },
@@ -54,7 +54,6 @@ export function canonicalMetadata(locale: LocaleTypes, path = ''): Metadata {
 export function genPageMetadata({
   title,
   description,
-  image,
   path,
   params: { locale },
   ...rest
@@ -71,7 +70,7 @@ export function genPageMetadata({
       description: pageDescription,
       url,
       siteName: maintitle[locale],
-      images: image ? [image] : [`/og?title=${encodeURIComponent(title)}`],
+      images: [shareImage(locale, path, title)],
       locale: locale,
       type: 'website',
     },
@@ -81,7 +80,7 @@ export function genPageMetadata({
       site: siteMetadata.siteUrl,
       creator: siteMetadata.author,
       card: 'summary_large_image',
-      images: image ? [image] : [`/og?title=${encodeURIComponent(title)}`],
+      images: [shareImage(locale, path, title)],
     },
     ...rest,
   }

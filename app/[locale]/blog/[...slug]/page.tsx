@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import JsonLd from '@/components/seo/JsonLd'
@@ -97,9 +98,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata 
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
-  const image = articleImage(post)
-
   const postPath = `/blog/${dslug}`
+  const image = shareImage(locale, postPath, post.title)
 
   return {
     title: post.title,
