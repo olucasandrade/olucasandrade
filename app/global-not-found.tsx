@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = { title: '404 · Lucas Andrade' }
 
@@ -8,9 +9,9 @@ export default function GlobalNotFound() {
       <body>
         <main>
           <h1>Page not found</h1>
-          <a href="/">English homepage</a>
+          <Link href="/">English homepage</Link>
           <p lang="pt">
-            <a href="/pt">Página inicial em português</a>
+            <Link href="/pt">Página inicial em português</Link>
           </p>
         </main>
       </body>
