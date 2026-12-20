@@ -19,7 +19,7 @@ const generateRssItem = (config, post, locale) => `
     ${post.summary ? `<description>${escape(post.summary)}</description>` : ''}
     ${post.date ? `<pubDate>${new Date(post.date).toUTCString()}</pubDate>` : ''}
     <author>${config.email} (${config.author})</author>
-    ${post.tags ? post.tags.map((t) => `<category>${t}</category>`).join('') : ''}
+    ${post.tags ? post.tags.map((t) => `<category>${escape(t)}</category>`).join('') : ''}
   </item>
 `
 
@@ -61,7 +61,7 @@ async function generateRSS(config, allBlogs, locale, page = 'feed.xml') {
   }
 
   // RSS for tag-specific posts
-  for (const tag of Object.keys(tagData)) {
+  for (const tag of Object.keys(tagData[locale] ?? {})) {
     const filteredTagPosts = publishPosts.filter((post) =>
       post.tags.map((t) => slug(t)).includes(tag)
     )
